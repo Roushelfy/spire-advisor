@@ -143,15 +143,38 @@ C3 training used 4.264 allocated GPU-hours and 34.113 allocated CPU-hours. The f
 
 The audited 1M and 3M checkpoints entered screening array `920186`. Its eight one-GPU shards run 256 games each on the registered screening panel. The independent ranking follows the shortlist audit.
 
+## Five-seed ranking, research incumbent and confirmation decision
+
+C3 completed all 2,048 screen and 4,096 ranking games. The full audit reconciled 8.247 allocated GPU-hours and 65.973 allocated CPU-hours. The C1–C3 core evaluation budget closed at 21,248 games. `c3/screening-shortlist-audit.json` links the verified screen rows to the ranked checkpoints, and `c3/learning-curves.json` contains both milestones and each seed's selected ranking results across C2/C3.
+
+| Training seed | C-LR25-both wins / 1,024 | C-ref wins / 1,024 | Paired win difference |
+| --- | ---: | ---: | ---: |
+| 52001 | 886 | 878 | +8 |
+| 52002 | 903 | 878 | +25 |
+| 52003 | 885 | 875 | +10 |
+| 52004 | 913 | 882 | +31 |
+| 52005 | 904 | 877 | +27 |
+| Mean win rate | 87.71% | 85.74% | +1.97 pp |
+
+The paired descriptive 95% interval against C-ref was [+0.25, +3.69] points. The mean differences against A0, C-legacy and A1-fixed were +1.09, +1.48 and −2.23 points respectively. The five-seed mean and three seed-selected policies cleared the A0 conditions. The selected policy won 913 games and A1-fixed won 921 on the same panel, leaving the G2 checkpoint condition unmet.
+
+The new research incumbent is C-LR25-both seed `52004`, the 1M checkpoint evaluated with greedy EMA inference. Its SHA-256 is `462b11ef53b633ec302d3d2b2f123c8566e360246a1d26ebbb53dd4f5517b3fd`. A0 remains the deployment incumbent. The preregistered decision in `confirmation/gate-decision.json` deferred confirmation and opened zero fresh games. The C3 phase audit is `c3/phase-evidence.json` with SHA-256 `c58e80893fd236425bface0fc0f3929ffdf723646a4154bb0a6f52f42397459d`.
+
 ## Frozen A0 teacher continuation preflight
 
 The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.
 
-The preflight consumed zero new environment decisions. The eventual teacher comparison still depends on the C3 disposition, the chosen frozen C-base checkpoint, throughput probes and a registered allocation for 1,024 scored games. The two CPU receipts are `diagnostics/w4-legacy-resume-audit.json` and `diagnostics/w4-c1-winner-resume-audit.json`. [SpireNet teacher implementation and update contract](https://github.com/Roushelfy/spirenet/blob/b366d07f7e2f62af61a2b4bbcd7c53e1648dc166/docs/experiments/c-update-contract.md)
+The preflight consumed zero new environment decisions. The two CPU receipts are `diagnostics/w4-legacy-resume-audit.json` and `diagnostics/w4-c1-winner-resume-audit.json`. [SpireNet teacher implementation and update contract](https://github.com/Roushelfy/spirenet/blob/b366d07f7e2f62af61a2b4bbcd7c53e1648dc166/docs/experiments/c-update-contract.md)
 
 The teacher milestone verifier now binds the parent's optimizer update count and checks every new update before allowing a checkpoint to be scored. Six existing C2 milestones still verify with their original protocol. Teacher admission was exercised with the real C-legacy checkpoint and simulated C3 budget outcomes covering unused core games and a separately allocated screen. The readiness checks launched zero Slurm tasks. [SpireNet continuation milestone contract](https://github.com/Roushelfy/spirenet/blob/6cddb03a038797210513ceb3b89489d5d7f576c3/docs/experiments/c-update-contract.md)
 
 The highest-ranked C2 checkpoint, C-LR25-both seed 52002 at 3M decisions, also passed both teacher restore checks. The audit preserved the parent pair version and update count of 534, both expert clocks of 537, and all online, EMA and Adam tensors. This CPU preflight executed zero environment decisions. Its receipt is `diagnostics/w4-c2-best-resume-audit.json` with SHA-256 `8636b266bc98a36babbd2bad61e2a09e051c324aa278252dcd7bd45150ae0edc`.
+
+## W4 teacher protocol and probe launch
+
+The selected C-base from C3 passed the separate restore audit in `diagnostics/w4-c3-parent-resume-audit.json`. The registered comparison gives C-T0 and C-T05 the same parent checkpoint, frozen A0 teacher, optimizer state and continuation schedule. Probe array `920239` uses 32,768 environment decisions per arm. The registered follow-on has two paired training seeds and a 375,000-decision checkpoint per arm and seed, after the probes pass the timing and update-ledger gates.
+
+The entire W4 allocation allows 1,565,536 new decisions, 2.667 GPU-hours and 21.333 CPU-hours. It separately registers 1,024 scored games on the opened screen panel. This preserves the completed 21,248-game core evaluation ledger. The W4 protocol SHA-256 is `8ebd68bd0faa7a358b029bc103280b4cac294ff896026cdf20a91b3d7257c266`.
 
 ## Confirmation power preflight
 

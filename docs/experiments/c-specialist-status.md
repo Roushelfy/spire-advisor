@@ -129,6 +129,12 @@ If C-LR25-both ranks first at C3, its two new seed-selected policies each need a
 
 The evidence is in `c2/selection.json`, `c2/learning-curves.json`, and `c2/phase-evidence.json`. The C2 phase evidence SHA-256 is `35c8cc4f049ba978e509cb14c2f9897a58d8b32de13a715a45627a2c6f7eb1e2`. The C3 protocol SHA-256 is `98fb89c8013a6dd607bffd60839aa85778050e75c5a61535cc4d04e21cfaff1d`.
 
+## C3 first milestones and resume
+
+All four C3 jobs started between 17:47:46 and 17:48:54 UTC and ran on one `rtx-mid` GPU each. Their actual configuration and first PPO update matched the registered seed, independent S49 initialization and recipe learning rate. The launch receipt is `c3/launch-audit.json` with SHA-256 `98b2663597f24cfe7200316453602b8633bf0098816b639a143a58481d21dea1`.
+
+All four runs reached the exact 1M milestone for four million decisions in aggregate. They applied 1,445,828 combat and 516,989 macro value exposures. The first resumed PPO update continued the saved pair version, sample counters and both expert clocks in all four runs. The runs are progressing toward 3M. The first-milestone receipt is `c3/first-milestones-audit.json` with SHA-256 `38e2ef71e7ccf470f81cd20ae5f68cd260d1929e895864ce6ac456a66a69b539`.
+
 ## Frozen A0 teacher continuation preflight
 
 The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.
@@ -138,3 +144,7 @@ The preflight consumed zero new environment decisions. The eventual teacher comp
 The teacher milestone verifier now binds the parent's optimizer update count and checks every new update before allowing a checkpoint to be scored. Six existing C2 milestones still verify with their original protocol. Teacher admission was exercised with the real C-legacy checkpoint and simulated C3 budget outcomes covering unused core games and a separately allocated screen. The readiness checks launched zero Slurm tasks. [SpireNet continuation milestone contract](https://github.com/Roushelfy/spirenet/blob/6cddb03a038797210513ceb3b89489d5d7f576c3/docs/experiments/c-update-contract.md)
 
 The highest-ranked C2 checkpoint, C-LR25-both seed 52002 at 3M decisions, also passed both teacher restore checks. The audit preserved the parent pair version and update count of 534, both expert clocks of 537, and all online, EMA and Adam tensors. This CPU preflight executed zero environment decisions. Its receipt is `diagnostics/w4-c2-best-resume-audit.json` with SHA-256 `8636b266bc98a36babbd2bad61e2a09e051c324aa278252dcd7bd45150ae0edc`.
+
+## Confirmation power preflight
+
+The power pipeline used the previously opened C2 ranking outcomes for the highest-ranked C2 candidate and the two frozen references. Under the registered one-percentage-point planning alternative, the C2 diagnostic evaluated 14,080 games per policy in 20,000 simulations. Its joint power lower Wilson bound was 91.16%. Across these simulated panels, the numerical validation bounded the average conditional probability of a decision disagreement between the planning proxy and the final 100,000-draw bootstrap at 0.115 percentage points. The C3 disposition controls confirmation eligibility and its actual sample size. The diagnostic used zero fresh games. The receipts are `diagnostics/w5-c2-power-pipeline-check.json` and `diagnostics/w5-finite-bootstrap-preflight.json`.

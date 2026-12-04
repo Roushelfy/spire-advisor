@@ -676,6 +676,14 @@ class LoadedModel:
     raw_score_box: list[Tensor | None]
     ckpt_reset_flags: int | None = None
     character: str | None = None
+    macro_net: SpireNet | None = None
+
+    def net_for(self, sample: Sample) -> SpireNet:
+        if self.macro_net is not None:
+            mode = self.tok.layout.slot(Ent.GLOBAL, G.IN_COMBAT)
+            if not sample.raw[0, mode]:
+                return self.macro_net
+        return self.net
 
     @property
     def effective_character(self) -> str | None:
@@ -685,6 +693,8 @@ class LoadedModel:
 
     @property
     def reset_flags(self) -> int:
+        if self.macro_net is not None and self.ckpt_reset_flags is not None:
+            return self.ckpt_reset_flags
         tc = self.tok.config
         base = int(
             reset_flags_for(
@@ -757,9 +767,10 @@ class LoadedModel:
         }
 
 
-def attach_score_hook(net: SpireNet) -> list[Tensor | None]:
+def attach_score_hook(net: SpireNet, raw_score_box: list[Tensor | None] | None = None) -> list[Tensor | None]:
     """Register forward hook on net.act_score to capture unmasked action logits before CycleBan masking."""
-    raw_score_box: list[Tensor | None] = [None]
+    if raw_score_box is None:
+        raw_score_box = [None]
 
     def _capture_act_score(_mod: Any, _inp: Any, out: Tensor) -> None:
         raw_score_box[0] = out
@@ -776,19 +787,23 @@ def warmup_model(m: LoadedModel) -> None:
     edges = np.zeros((0, 3), dtype=np.int16)
     cond = np.array([0, 1, 2, 0, 0, 0], dtype=np.int16)
     hist = np.zeros(history_width(m.tok.width), dtype=np.int16)
-    sample = Sample(types_arr, raw, rel, edges, cond, (2, 0, 0, 1), hist)
-    batch = m.tok.collate([sample])
-    m.raw_score_box[0] = None
-    with torch.inference_mode(), torch.autocast(
-        m.device.type, dtype=torch.bfloat16, enabled=_bf16_autocast_enabled(m.device)
-    ):
-        out = m.net(batch_to(batch, m.device, non_blocking=False))
+    modes = (False,) if m.macro_net is None else (False, True)
+    for combat in modes:
+        if m.macro_net is not None:
+            raw[0, m.tok.layout.slot(Ent.GLOBAL, G.IN_COMBAT)] = combat
+        sample = Sample(types_arr, raw, rel, edges, cond, (2, 0, 0, 1), hist)
+        batch = m.tok.collate([sample])
+        m.raw_score_box[0] = None
+        with torch.inference_mode(), torch.autocast(
+            m.device.type, dtype=torch.bfloat16, enabled=_bf16_autocast_enabled(m.device)
+        ):
+            out = m.net_for(sample)(batch_to(batch, m.device, non_blocking=False))
+        assert m.raw_score_box[0] is not None, "act_score hook did not fire during warmup"
+        assert torch.isfinite(out["value"][0]), "non-finite value during warmup"
     if m.device.type == "cuda":
         torch.cuda.synchronize(m.device)
     elif m.device.type == "mps":
         torch.mps.synchronize()
-    assert m.raw_score_box[0] is not None, "act_score hook did not fire during warmup"
-    assert torch.isfinite(out["value"][0]), "non-finite value during warmup"
     m.raw_score_box[0] = None
 
 
@@ -874,15 +889,32 @@ def load_model(
                 os.environ["SPIREHOST_LOCALIZATION"] = str(lp.resolve())
                 temp_loc_set = True
                 break
+    routed = extra.get("combat_macro_experts", False)
+    if type(routed) is not bool:
+        raise ValueError(f"{ckpt_path}: combat_macro_experts must be a boolean")
     try:
         net = SpireNet(tok.layout, model_cfg, catalog)
+        macro_net = SpireNet(tok.layout, model_cfg, catalog) if routed else None
     finally:
         if temp_loc_set:
             os.environ.pop("SPIREHOST_LOCALIZATION", None)
-    net.load_state_dict(ck[state_key], strict=True)
+    state = ck[state_key]
+    if macro_net is None:
+        net.load_state_dict(state, strict=True)
+    else:
+        combat_prefix, macro_prefix = "experts.combat.", "experts.macro."
+        if any(not key.startswith((combat_prefix, macro_prefix)) for key in state):
+            raise ValueError(f"{ckpt_path}: unexpected tensor outside the combat/macro experts")
+        net.load_state_dict({key.removeprefix(combat_prefix): value for key, value in state.items()
+                             if key.startswith(combat_prefix)}, strict=True)
+        macro_net.load_state_dict({key.removeprefix(macro_prefix): value for key, value in state.items()
+                                   if key.startswith(macro_prefix)}, strict=True)
+        macro_net = macro_net.to(device).eval().requires_grad_(False)
     net = net.to(device).eval().requires_grad_(False)
 
     raw_score_box = attach_score_hook(net)
+    if macro_net is not None:
+        attach_score_hook(macro_net, raw_score_box)
     removal = load_rule(vocab, removal_path) if removal_path is not None else None
 
     cfg_dict = ck.get("config")
@@ -903,6 +935,8 @@ def load_model(
     ckpt_reset_flags: int | None = None
     if isinstance(raw_ckpt_rf, int) and not isinstance(raw_ckpt_rf, bool) and raw_ckpt_rf > 0:
         ckpt_reset_flags = int(raw_ckpt_rf) & ~int(ResetFlag.HIDDEN)
+    if macro_net is not None and not ckpt_reset_flags:
+        raise ValueError(f"{ckpt_path}: combat/macro checkpoint requires explicit public RESET flags")
 
     accepted = (
         COMPATIBLE_VOCAB_HASHES
@@ -935,6 +969,7 @@ def load_model(
         raw_score_box=raw_score_box,
         ckpt_reset_flags=ckpt_reset_flags,
         character=loaded_char,
+        macro_net=macro_net,
     )
     warmup_model(loaded)
     return loaded
@@ -1723,7 +1758,7 @@ class AdvisorEngine:
                     m.device.type, dtype=torch.bfloat16, enabled=_bf16_autocast_enabled(m.device)
                 ):
                     dev_batch = batch_to(batch, m.device, non_blocking=False)
-                    out = m.net(dev_batch)
+                    out = m.net_for(sample)(dev_batch)
                     raw_score_t = m.raw_score_box[0]
                 m.raw_score_box[0] = None
                 assert raw_score_t is not None, "act_score hook did not capture raw logits"
@@ -1764,7 +1799,9 @@ class AdvisorEngine:
                             with torch.inference_mode(), torch.autocast(
                                 m.device.type, dtype=torch.bfloat16, enabled=_bf16_autocast_enabled(m.device)
                             ):
-                                pre_out = m.net(batch_to(pre_batch, m.device, non_blocking=False))
+                                pre_out = m.net_for(enc_pre.samples()[0])(
+                                    batch_to(pre_batch, m.device, non_blocking=False)
+                                )
                             m.raw_score_box[0] = None
                             return pre_out["logits"][0, : pre_frame.n_actions].float().cpu().numpy()
                         except Exception as e:

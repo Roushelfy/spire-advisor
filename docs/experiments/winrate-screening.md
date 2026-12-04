@@ -24,6 +24,8 @@ The shared 256-game panel shortlists two checkpoints per run. The separate 1,024
 
 Paths are relative to `runs/phase2-winrate/ironclad-a10-20261204/` in the project data directory. The [initial diagnosis](winrate-diagnostics.md) documents the archived reproduction and opened-panel work.
 
+The P2 learning curves preserve all 20 checkpoint scores and show each seed against environment decisions, applied policy row exposures, and allocated training GPU-hours. The figure, editable vector files, complete point table and provenance record are in `p2/figures/`.
+
 | Artifact | SHA-256 |
 |---|---|
 | `p2/selection.json` | `97c53c4bc0e4fb8c2977bce130c724376f189a2417224b052ae072ec79266031` |

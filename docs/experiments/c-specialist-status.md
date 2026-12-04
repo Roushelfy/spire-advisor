@@ -125,6 +125,8 @@ At the same decision budget, C-LR25-both applied 0.24% more value exposures in t
 
 The C2 retirement rule keeps both recipes. C3 array `920090` was submitted with four jobs, one per recipe and new training seed 52004 or 52005. The four runs use up to 12 million decisions and the same fixed 1M and 3M opportunities. A0 remains the deployment incumbent while the five-seed selection and confirmation-eligibility gates are pending.
 
+If C-LR25-both ranks first at C3, its two new seed-selected policies each need at least 888 wins and at least one needs 921 wins to satisfy G2. Those conditions also meet the five-seed mean requirement. C-ref remains the matched control, with all three C2 seed-selected policies below A0 on this panel.
+
 The evidence is in `c2/selection.json`, `c2/learning-curves.json`, and `c2/phase-evidence.json`. The C2 phase evidence SHA-256 is `35c8cc4f049ba978e509cb14c2f9897a58d8b32de13a715a45627a2c6f7eb1e2`. The C3 protocol SHA-256 is `98fb89c8013a6dd607bffd60839aa85778050e75c5a61535cc4d04e21cfaff1d`.
 
 ## Frozen A0 teacher continuation preflight
@@ -134,3 +136,5 @@ The W4 matched control uses policy coefficients `0.00` and `0.05` with the same 
 The preflight consumed zero new environment decisions. The eventual teacher comparison still depends on the C3 disposition, the chosen frozen C-base checkpoint, throughput probes and a registered allocation for 1,024 scored games. The two CPU receipts are `diagnostics/w4-legacy-resume-audit.json` and `diagnostics/w4-c1-winner-resume-audit.json`. [SpireNet teacher implementation and update contract](https://github.com/Roushelfy/spirenet/blob/b366d07f7e2f62af61a2b4bbcd7c53e1648dc166/docs/experiments/c-update-contract.md)
 
 The teacher milestone verifier now binds the parent's optimizer update count and checks every new update before allowing a checkpoint to be scored. Six existing C2 milestones still verify with their original protocol. Teacher admission was exercised with the real C-legacy checkpoint and simulated C3 budget outcomes covering unused core games and a separately allocated screen. The readiness checks launched zero Slurm tasks. [SpireNet continuation milestone contract](https://github.com/Roushelfy/spirenet/blob/6cddb03a038797210513ceb3b89489d5d7f576c3/docs/experiments/c-update-contract.md)
+
+The highest-ranked C2 checkpoint, C-LR25-both seed 52002 at 3M decisions, also passed both teacher restore checks. The audit preserved the parent pair version and update count of 534, both expert clocks of 537, and all online, EMA and Adam tensors. This CPU preflight executed zero environment decisions. Its receipt is `diagnostics/w4-c2-best-resume-audit.json` with SHA-256 `8636b266bc98a36babbd2bad61e2a09e051c324aa278252dcd7bd45150ae0edc`.

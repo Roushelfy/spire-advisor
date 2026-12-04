@@ -82,3 +82,5 @@ The P2 learning curves preserve all 20 checkpoint scores and show each seed agai
 | `p5/protocol.json` | `fd6e4ec4191225eaf94feb89299d1bf26c9f71ba6caa45d5264475e53de553eb` |
 
 The pinned SpireNet selection code verifies matching shards. The confirmation code binds the audited replication before releasing the fresh panel. [Selection source](https://github.com/Roushelfy/spirenet/commit/c3a0e9a93c84a07e723515015c72aa586005cf70) [Confirmation source](https://github.com/Roushelfy/spirenet/commit/aa669da)
+
+The sealed confirmation is complete. Its paired results retain the released S49 EMA A0. [Final confirmation report](winrate-confirmation.md)

@@ -1,0 +1,34 @@
+# Ironclad A10 development screen and controlled comparison
+
+The screen evaluated five recipes with two training seeds and 500,000 new environment decisions per run. It scored greedy policy-only EMA checkpoints at 250,000 and 500,000 decisions on the shared 256-game development panel. The released S49 EMA A0 won 221 games, or 86.33%. The game and observation contract remain v0.114.0, Ironclad A10 and RESET flags 15131.
+
+| Recipe | Seed 41001, selected wins | Seed 41002, selected wins | Mean | Paired diagnostic change versus matched control |
+|---|---:|---:|---:|---:|
+| A1-hard10 | 223 at 500k | 224 at 250k | 87.30% | 0.00 pp [−3.91, +3.91] vs A1-ref |
+| A1-ref | 223 at 250k | 224 at 500k | 87.30% | Reference |
+| A1-LR25 | 222 at 250k | 223 at 250k | 86.91% | −0.39 pp [−4.30, +3.52] vs A1-ref |
+| C-ref | 226 at 500k | 217 at 250k | 86.52% | −0.78 pp [−5.86, +4.30] vs A1-ref |
+| C-combat-LR50 | 215 at 250k | 218 at 500k | 84.57% | −1.95 pp [−7.42, +3.91] vs C-ref |
+
+The first two recipes tied on both mean and worst-seed win rate. The registered final tie-break used recipe ID. Both had a +0.98 pp point estimate over A0, with paired diagnostic intervals spanning roughly −3 to +5 pp. A1-LR25 led C-ref by two wins per 512 scored games. The uncertainty in that ordering carries into the larger controlled comparison.
+
+All ten runs reconciled 5,000,000 environment decisions, 3,589,461 learner inputs and 863 instrumented learner updates. The two replay runs drew 48,860 and 52,307 decisions from failed training seeds. Applied combat-to-macro group-LR ratios were 0.5 in all 700 matched C-combat-LR50 groups and 1.0 in all 716 C-ref groups. P2 used fresh environment, actor and filtering randomness for each replicate with a common archived PPO-shuffle seed. Training used 1.799 GPU-hours and evaluation used 2.936 GPU-hours, for 4.735 total.
+
+## Controlled comparison
+
+P3 advances A1-hard10, A1-ref and A1-LR25, filling the three available slots. C-ref and C-combat-LR50 stop at the screen under the registered capacity rule. Their estimates remain exploratory. P3 pairs the recipes on fresh seeds 42001, 42002 and 42003. Each seed controls environment, actor and PPO-shuffle randomness. Each run saves EMA at 500,000, 1 million and 2 million decisions.
+
+The shared 256-game panel shortlists two checkpoints per run. The separate 1,024-game ranking panel scores those checkpoints and A0. The initial GPU wall ceiling is 23.5 hours within the 25-hour P3 allocation. The first job arrays are 918989, 918990 and 918991, with ranking selection scheduled as 919001.
+
+## Evidence
+
+Paths are relative to `runs/phase2-winrate/ironclad-a10-20261204/` in the project data directory. The [initial diagnosis](winrate-diagnostics.md) documents the archived reproduction and opened-panel work.
+
+| Artifact | SHA-256 |
+|---|---|
+| `p2/selection.json` | `97c53c4bc0e4fb8c2977bce130c724376f189a2417224b052ae072ec79266031` |
+| `p2/resource-audit/training-summary.json` | `874f7971b1091d13a0e4167638eca12dbfd16848cacb4796f2625874c2488035` |
+| `p2/resource-audit/slurm-accounting-final.psv` | `37f4e7fcf340263d7181b7894d718373807a78ad87b47a248292534da4de59b3` |
+| `p3/protocol.json` | `cf1c659800dbf27b70ead63bfac1c3b517689ead758791d801ff87454b6c` |
+
+The pinned [SpireNet source](https://github.com/Roushelfy/spirenet/commit/c3a0e9a93c84a07e723515015c72aa586005cf70) freezes both stages of checkpoint selection and verifies matching shards. The fresh 20,000-seed confirmation reserve is still unopened.

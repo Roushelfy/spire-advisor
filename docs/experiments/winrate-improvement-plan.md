@@ -7,7 +7,7 @@
 **Audited training implementation:** `Roushelfy/spirenet@18ca38da759221afed537abfbac62b533fead8e8`.
 **Implementation repository:** [Roushelfy/spirenet, research branch](https://github.com/Roushelfy/spirenet/tree/research/combat-macro-policy).
 
-**Current plan:** [Validate the current C policy and compare C/A1 continuation](c-validation-and-continuation-plan.md), following the completed [C-focused phase](c-specialist-status.md). The [C research roadmap](c-specialist-improvement-plan.md) superseded this document's cross-architecture selection and C-route stopping rules. The current plan preserves C as the main line, registers fixed-C confirmation against A0, and allocates 9M new decisions: 6M for C continuation/staged unfreezing plus 3M for A1-CONT. It keeps A1-fixed immutable and treats cross-route continuation as a practical comparison from different selected parents. The original protocol below is historical; its budgets and unresolved-work statements are not current launch instructions.
+**Current plan:** [Continuous C improvement](c-continuous-improvement-plan.md), following the completed [C validation](c-validation-result.md) and [9M C/A1 continuation](c-continuation-result.md). It first checks evaluation repeatability and saved intermediate policies, then bounds three C rounds at 27M new decisions with one final confirmation. The [C roadmap](c-specialist-improvement-plan.md) remains available for later hypotheses. The original broad protocol below is historical; its budgets, selection rules and unresolved-work statements are not current launch instructions.
 
 ## 1. Objective and decisions
 

@@ -8,7 +8,7 @@
 **Preceding result:** [sealed confirmation and retained A0](winrate-confirmation.md).
 **Implementation handoff:** [SpireNet research plan](https://github.com/Roushelfy/spirenet/blob/research/combat-macro-policy/docs/WINRATE_RESEARCH_PLAN.md).
 
-**Current execution plan:** [Validate the current C policy and compare C/A1 continuation](c-validation-and-continuation-plan.md). Its V protocol evaluates the frozen best C against A0 as the primary comparison; it prospectively replaces this phase's A1-dependent G2/G3 gate for that new study, while preserving the completed G2 deferral and all results. Its amended U protocol preserves 6M decisions for C-CONT versus C-UNFREEZE10 and adds 3M for A1-CONT, for 9M total. A1-fixed stays immutable while a separate full-state copy trains. The C-only slot rule below belongs to the completed phase; the new A1 arm does not consume either C slot. The old 40M allocation is closed and does not fund these new tasks.
+**Current execution plan:** [Continuous C improvement](c-continuous-improvement-plan.md), following the completed [fixed C validation](c-validation-result.md) and [C/A1 continuation](c-continuation-result.md). It prioritizes fixed-parent repeatability and the saved 500k models, then allows at most three C rounds and 27M new decisions within a 100 GPU-hour cycle cap. A1 remains a reference in this cycle. New checkpoint-selection, resource and final-confirmation rules are prospective; the original C0-C3/W4 roadmap, completed G2 deferral, V/U outcomes, and closed prior allocations remain history.
 
 ## 1. Objective and decisions that replace the previous plan
 

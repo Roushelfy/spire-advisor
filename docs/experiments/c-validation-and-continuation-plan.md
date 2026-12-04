@@ -1,12 +1,14 @@
 # Validate the current C policy and compare C/A1 continuation
 
-**Status:** prospective plan; this documentation change does not launch evaluation or training.
+**Status:** historical protocol for the completed V/U studies. See the [formal validation](c-validation-result.md) and [9M continuation result](c-continuation-result.md). The original protocol below remains unchanged as experimental history.
 **Updated:** 2026-12-04 (America/New_York).
 **Branch:** `research/combat-macro-policy` in both forks.
 **Reviewed implementation:** `Roushelfy/spirenet@6cddb03a038797210513ceb3b89489d5d7f576c3`.
 **Preceding study:** [completed C specialist results](c-specialist-status.md), report frozen at advisor commit `15aa4a19254f58f7dd3a267b8e3d4ecbad103965`.
 **Training handoff:** [SpireNet execution plan](https://github.com/Roushelfy/spirenet/blob/research/combat-macro-policy/docs/WINRATE_RESEARCH_PLAN.md).
 **A1 amendment:** add a bounded single-model continuation arm to the [initial 6M C continuation plan](https://github.com/Roushelfy/spire-advisor/blob/4fdf280dfe8bade469c3cb5a6f66936c18c500d3/docs/experiments/c-validation-and-continuation-plan.md); preserve C's 6M allocation and V's fixed-policy protocol.
+
+**Current execution plan:** [Continuous C improvement](c-continuous-improvement-plan.md): explain fixed-parent repeatability, score the existing 500k C policies, then run at most three bounded C research rounds with at most 27M new decisions and one final confirmation. The new rounds use an explicitly registered screen-selected checkpoint statistic; that prospective choice does not alter this completed study's fixed-1M endpoint or unsuccessful advancement decision.
 
 ## 1. Decision and relationship to the previous protocol
 

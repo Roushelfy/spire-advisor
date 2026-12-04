@@ -75,7 +75,15 @@ All 12 fixed reference shards under `919858` completed. The audit matched the fr
 
 On this panel the five-seed G2 rule requires at least 4,461 total wins across five seed-selected C policies, at least three with more than 887 wins, and a selected fixed checkpoint with at least 921 wins. Candidate rankings are still pending. The audited fixed ranking receipt is `c2/reference-ranking-audit.json` with SHA-256 `52d421bac6f41fc0d7c0c11ea73abac22d291da9745549865d6799b4ddc14586`.
 
-All six C2 runs passed the exact one-million decision audit. Their first lifetimes applied 2,148,100 combat and 788,841 macro value exposures. The first optimizer update after each resume continued the checkpoint's pair version, sample count and both expert clocks. All six runs are training toward the registered three-million milestone. The audit is `c2/first-milestones-audit.json` with SHA-256 `7c03140f7b004f6813095647a82afa88d8cd56cd34ac3b08c9ee2a29a50d2170`.
+All six C2 runs passed the exact one-million decision audit. Their first lifetimes applied 2,148,100 combat and 788,841 macro value exposures. The first optimizer update after each resume continued the checkpoint's pair version, sample count and both expert clocks. The audit is `c2/first-milestones-audit.json` with SHA-256 `7c03140f7b004f6813095647a82afa88d8cd56cd34ac3b08c9ee2a29a50d2170`.
+
+## C2 training complete and candidate screen submitted
+
+All six C2 runs reached the exact three-million decision cap, for 18 million decisions in total. The audit reconciled both lifetimes and their immutable checkpoints for each run. It counted 6,409,886 applied combat value exposures and 2,382,191 applied macro value exposures. Both expert learning-rate ledgers stayed within their registered caps.
+
+The six training tasks used 6.348 allocated GPU-hours and 50.784 allocated CPU-hours. Per task they generated 781–793 decisions and applied 381–389 value exposures per allocated GPU-second. Mean CPU usage was 2.38–2.41 cores from eight allocated. The training and resource receipts are `c2/training-ledger-audit.json` and `c2/training-compute-audit.json`. The resumed utilization window is recorded in `c2/live-continuation-telemetry.json`.
+
+Slurm array `919985` covers the 12 registered checkpoints with 256 episodes each, totaling 3,072 candidate screen games. This uses the shared screening panel previously used in C1. The selected checkpoint for each run then advances to its 1,024-episode ranking comparison. All submissions adhere to the 32-GPU `rtx-mid` account ceiling.
 
 ## Frozen A0 teacher continuation preflight
 

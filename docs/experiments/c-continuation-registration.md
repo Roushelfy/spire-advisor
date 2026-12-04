@@ -28,3 +28,7 @@ C／A1 首轮回放作业 920403 和 920404 在全部校验返回后写入 JSON 
 ## 续训作业启动修正
 
 首批九个作业 920484 至 920492 在 `jq` 读取里程碑时退出，生成 0 条新决策，共占用 77 GPU 秒和 616 CPU 秒。作业脚本改用 `milestone` 变量读取同一冻结协议。补发沿用九个分支的原检查点、种子、里程碑和算力上限。修正收据 `train-launcher-amendment/manifest.json` 的 SHA-256 为 `a4bca610a0ed593769dec3a479a5e1d3835b2abe713223d5f68fb1fac792aa79`。[SpireNet 71d0bb8](https://github.com/Roushelfy/spirenet/commit/71d0bb8)
+
+## A1 的 500k 重启恢复
+
+三个 A1 分支都已保存精确的 500,000 条决策检查点。V 工作树提前移除后，A1 的第四次启动缺少 U 排除表引用的 18 个历史面板。这三次启动均生成 0 条新决策。恢复了原提交和原路径，U 的整份输入校验表重新通过。三个失败启动的在线权重、EMA、已有 Adam 状态、学习计数和随机状态均与各自的 500k 检查点一致。后续继续从各自的冻结 500k 检查点恢复原分支，额外的空启动会计入 `run_start` 和用量。收据 `roster-recovery/manifest.json` 的 SHA-256 为 `94f0ac94836432451d4f6be612f454d4091088a00a63bf5f62602735dc66faa7`。

@@ -1,11 +1,13 @@
 # Win-rate improvement: next-stage research and execution plan
 
-**Status:** planned; this document records proposed work, budgets, and decision rules, not completed experiments.
+**Status:** historical broad research plan. The P0-P5 study is complete; see the [screening and replication results](winrate-screening.md) and [sealed confirmation retaining A0](winrate-confirmation.md).
 **Updated:** 2026-12-04 (America/New_York).
 **Branch:** `research/combat-macro-policy`.
 **Preceding experiment:** [combat/macro design and completed comparison](combat-macro-policy.md#11-completed-ironclad-a10-comparison).
 **Audited training implementation:** `Roushelfy/spirenet@18ca38da759221afed537abfbac62b533fead8e8`.
 **Implementation repository:** [Roushelfy/spirenet, research branch](https://github.com/Roushelfy/spirenet/tree/research/combat-macro-policy).
+
+**Current plan:** [C-focused research: improve the independent combat/macro pair](c-specialist-improvement-plan.md). Following the user's decision, all new innovation and advancement slots belong to C. That plan supersedes this document's cross-architecture selection rules and its rule to pause C after two unsuccessful corrections. The original protocol below is retained as history; its budgets and unresolved-work statements must not be read as the current launch instructions.
 
 ## 1. Objective and decisions
 

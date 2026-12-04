@@ -7,7 +7,7 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
-**Next phase:** [Win-rate improvement plan](winrate-improvement-plan.md) defines the diagnostic work, bounded training and evaluation stages, promotion criteria, and exploration directions after the negative C result. The objective is the strongest validated complete-run policy; independent experts are one candidate route.
+**Current phase:** [C-focused improvement plan](c-specialist-improvement-plan.md) keeps two independent combat/macro actors as the research main line, with bounded optimization, retention, value, resource, and search experiments. The intervening [broad plan](winrate-improvement-plan.md) has completed; its [sealed result](winrate-confirmation.md) retained A0 as deployment incumbent.
 
 ## 1. Research question and initial decisions
 
@@ -374,8 +374,8 @@ The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/com
 | `panels/final.json` | `74902509e98e7159ea444c0a0cb30c3fdb3f4fee443d54901fa2fd43f51eebf1` |
 | `resource-audit/final-pairing-audit.json` | `fbdc2464d17e7ffe0e00016f23c04015b9948f4a30dd480fe3a678f89dfb6d3b` |
 
-## 12. Next-stage plan
+## 12. Completed broad follow-up and current C-focused plan
 
-The [detailed win-rate improvement plan](winrate-improvement-plan.md) is the current execution plan for work following Section 11. It preserves this completed comparison and treats the opened panel as diagnostic material. The next effectiveness claim requires fresh held-out evaluation.
+The [broad win-rate improvement plan](winrate-improvement-plan.md) following Section 11 completed its diagnostic, screening, replication, and sealed-evaluation stages. The [final confirmation](winrate-confirmation.md) did not establish an improvement over A0. Preserve its results and opened evaluation panels as historical/development evidence.
 
-Immediate priorities are to reproduce the archived results, complete real-checkpoint C parity and resume evidence, reconcile effective per-expert training samples and updates, and evaluate mixed A1/C pairs. Subsequent bounded experiments cover conservative continuation, expert update controls, sharing and value alternatives, better training-state coverage, persistent-resource representation, and public-information search followed by distillation. All new budgets and targets in that plan are proposed, not completed runs.
+The current execution plan is [C-focused research: improve the independent combat/macro pair](c-specialist-improvement-plan.md). It reserves new training and advancement slots for C, keeps A0/A1 as frozen references, and distinguishes the best C research checkpoint from the deployed incumbent. Immediate work fixes mode-loss diagnostics and isolates expert optimization changes; later waves cover teacher retention, staged adaptation, public value estimation, persistent-resource auxiliaries, and C-compatible search/distillation. New budgets are proposed, and a new effectiveness claim requires a fresh sealed panel.

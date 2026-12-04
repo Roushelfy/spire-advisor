@@ -20,3 +20,7 @@ C 和 A1 使用各自的 Adam 状态、在线权重、EMA、回报统计和调�
 | `references.json` | `399e04eebf8aa41c44221e9ba6686a4badd0a09f3b744ee73f29959a464bc1a2` |
 | `seed-assignments.json` | `0ca38def728757def96110a1b2f6eeeab429835b13d7fdc92ade9db0a611472b` |
 | `seed-exclusions.json` | `9880767ba365da4bc10e266c28f7abac690292a5d3a732a847d9ae4ffc97ca09` |
+
+## 固定轨迹收据修正
+
+C／A1 首轮回放作业 920403 和 920404 在全部校验返回后写入 JSON 时退出。写入器遇到父 Adam 参数组里以张量保存的标量学习率。修正将收据中的标量转换为数字，保留原校验、模型和轨迹。原作业共计 70 GPU 秒、560 CPU 秒，纳入另行登记的回放额度。修正收据 `replay-amendment/manifest.json` 的 SHA-256 为 `4ed77af77cdfbf07573fcee9bfc6ed11f7331e587547b1c4251a67140bdb4a9d`。[SpireNet 3dc8e79](https://github.com/Roushelfy/spirenet/commit/3dc8e79)

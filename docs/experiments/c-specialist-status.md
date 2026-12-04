@@ -37,3 +37,13 @@ Five unscored training probes produced 327,680 decisions. The slowest observed r
 C1 training array `919773` covers C-ref, C-KL-LR, C-CLIP and C-LR25-both at seeds 51001 and 51002. Reference screening array `919774` evaluates A0, A1-fixed and C-legacy on the same 256-seed panel. The trainer uses one `rtx-mid` GPU and eight allocated CPUs per task. Submission checks the user's 32 GPU ceiling. Candidate screening `919776` and selection `919777` depend on exact checkpoint and allocation verification. The original launcher exited before taking any environment decisions because it used the checkout root as the Python working directory. The resubmission uses the same frozen protocol and includes those startup allocations in its budget audit.
 
 The durable evidence is under `runs/c-specialist/ironclad-a10-20261204/` in the project data directory. The main records are `references.json`, `diagnostics/c0-ledger-audit.json`, `diagnostics/c0-throughput.json`, `source/environment.json`, and `c1/protocol.json`. The C1 protocol SHA-256 at submission was `de1323c26851a9ac2fff8d7fc48fd2894e0588e7de459b0a2d0b97320d5c8af3`.
+
+## C1 training verified
+
+All eight runs stopped at exactly one million environment decisions. The training audit reconciled eight million decisions with actor drops, ring admissions and evictions, exactly which rows reached PPO, and expert optimizer and EMA clocks. Every run produced one eligible checkpoint. No rollout action was illegal and no minibatch skipped a non-finite optimizer step.
+
+Training used 2.884 allocated GPU-hours across the eight successful tasks. Individual runs generated 743–780 decisions and applied 365–383 value exposures per allocated GPU second. Across the runs, median inference batches held 24.24–25.36 decisions and median GPU utilization ranged from 68% to 74%. Slurm recorded 2.39–2.47 CPU cores used on average out of eight allocated per task. C-KL-LR used different effective learning rates for the two experts in 116 of 179 and 80 of 180 minibatches, respectively. Each C-CLIP run kept its active experts within the registered clipping budget.
+
+The independently audited reference screen scored 219/256 wins for A0 and 221/256 for both A1-fixed and C-legacy. Candidate screening `919776` covers the eight fixed one-million checkpoints on the same panel. After successful selection, CPU-only job `919829` verifies the complete C1 receipts and then registers the selected C innovation and the matched C-ref control for C2.
+
+The new evidence is in `c1/training-ledger-audit.json`, `c1/diagnostics/training-throughput-final.json`, `c1/diagnostics/update-control-audit.json`, and `c1/reference-screen-audit.json`.

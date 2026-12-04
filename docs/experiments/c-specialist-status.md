@@ -100,6 +100,33 @@ All 3,072 candidate screen games completed. The audit confirmed the one-checkpoi
 
 The shortlisted policies won 666/768 games for C-LR25-both and 646/768 for C-ref on the selection panel. Array `920015` evaluates each shortlisted policy on 1,024 ranking seeds. It has 24 shards and a scheduled total of 6,144 games. The shortlist audit is `c2/screening-shortlist-audit.json` with SHA-256 `c167f3b5df0d3ea3230f47ac23c52fd0d910533305387428643726a62a79fb58`.
 
+## C2 ranking outcome and C3 continuation
+
+The independent ranking completed all 6,144 candidate games. The full C2 audit closed 18 million training decisions and 12,288 evaluation games, including screening and fixed references. It reconciled 13.736 allocated GPU-hours and 109.912 allocated CPU-hours, including the CPU audit that registered C2.
+
+| Recipe | Wins at seed 52001 | Wins at seed 52002 | Wins at seed 52003 | Mean win rate |
+| --- | ---: | ---: | ---: | ---: |
+| C-LR25-both | 886 | 903 | 885 | 87.04% |
+| C-ref | 878 | 878 | 875 | 85.64% |
+
+Each checkpoint played 1,024 ranking episodes. The paired differences below are in percentage points. The descriptive intervals resample matched training seeds and common game seeds in 20,000 replicates.
+
+| Comparison | 52001 | 52002 | 52003 | Mean | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C-LR25-both minus C-ref | +0.78 | +2.44 | +0.98 | +1.40 | [−0.68, +3.48] |
+| C-LR25-both minus A0 | −0.10 | +1.56 | −0.20 | +0.42 | [−2.02, +2.83] |
+| C-LR25-both minus C-legacy | +0.29 | +1.95 | +0.20 | +0.81 | [−1.56, +3.16] |
+| C-LR25-both minus A1-fixed | −3.42 | −1.76 | −3.52 | −2.90 | [−5.11, −0.68] |
+| C-ref minus A0 | −0.88 | −0.88 | −1.17 | −0.98 | [−3.19, +1.27] |
+| C-ref minus C-legacy | −0.49 | −0.49 | −0.78 | −0.59 | [−2.80, +1.63] |
+| C-ref minus A1-fixed | −4.20 | −4.20 | −4.49 | −4.30 | [−6.41, −2.18] |
+
+At the same decision budget, C-LR25-both applied 0.24% more value exposures in total. Ring staleness was 23.09% for combat and 27.49% for macro, compared with 22.87% and 27.23% for C-ref. Exposure-weighted combat KL ranged from 0.00107 to 0.00118 across the C-LR25-both seeds and from 0.00467 to 0.00513 across C-ref seeds. Macro KL ranged from 0.00061 to 0.00068 and from 0.00308 to 0.00329, respectively.
+
+The C2 retirement rule keeps both recipes. C3 array `920090` was submitted with four jobs, one per recipe and new training seed 52004 or 52005. The four runs use up to 12 million decisions and the same fixed 1M and 3M opportunities. A0 remains the deployment incumbent while the five-seed selection and confirmation-eligibility gates are pending.
+
+The evidence is in `c2/selection.json`, `c2/learning-curves.json`, and `c2/phase-evidence.json`. The C2 phase evidence SHA-256 is `35c8cc4f049ba978e509cb14c2f9897a58d8b32de13a715a45627a2c6f7eb1e2`. The C3 protocol SHA-256 is `98fb89c8013a6dd607bffd60839aa85778050e75c5a61535cc4d04e21cfaff1d`.
+
 ## Frozen A0 teacher continuation preflight
 
 The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.

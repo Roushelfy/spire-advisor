@@ -7,7 +7,7 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
-**Current phase:** The [fixed C versus A0 validation](c-validation-result.md) completed on 13,056 paired seeds and retained A0 as the deployment incumbent. The [registered C/A1 continuation](c-continuation-registration.md) allocates 6M new decisions to C and 3M to A1. The [preceding C study](c-specialist-status.md) and the [broader C roadmap](c-specialist-improvement-plan.md) document the earlier experiments.
+**Latest results.** The [fixed C versus A0 validation](c-validation-result.md) completed on 13,056 paired seeds and retained A0 as the deployment incumbent. The [C/A1 continuation comparison](c-continuation-result.md) completed nine exact 1M runs and retained both research parents. Staged unfreezing averaged 1.465 percentage points above ordinary C continuation on the fixed endpoint ranking panel. The [preceding C study](c-specialist-status.md) and the [broader C roadmap](c-specialist-improvement-plan.md) document the earlier experiments.
 
 ## 1. Research question and initial decisions
 
@@ -378,4 +378,4 @@ The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/com
 
 The [broad win-rate improvement plan](winrate-improvement-plan.md) following Section 11 completed its diagnostic, screening, replication, and sealed-evaluation stages. The [final confirmation](winrate-confirmation.md) did not establish an improvement over A0. Preserve its results and opened evaluation panels as historical/development evidence.
 
-The [C-focused plan](c-specialist-improvement-plan.md) subsequently completed its bounded optimizer screen, five-seed replication and teacher follow-up; see the [C results](c-specialist-status.md). The current execution plan is [Validate the current C policy and compare C/A1 continuation](c-validation-and-continuation-plan.md). It retains independent C actors, freezes the best C for a new primary comparison against A0, and separately proposes 9M decisions: 6M for C-CONT versus C-UNFREEZE10 and 3M for A1-CONT from its own full single-model parent. These are proposed tasks; old gate decisions remain intact and new effectiveness claims require fresh evaluation.
+The [C-focused plan](c-specialist-improvement-plan.md) completed its bounded optimizer screen, five-seed replication and teacher follow-up. See the [C results](c-specialist-status.md). The follow-up [fixed validation and continuation plan](c-validation-and-continuation-plan.md) produced the [formal C versus A0 result](c-validation-result.md) and the [nine-run continuation report](c-continuation-result.md). Those reports give the current deployment and research incumbents, source commits, and evaluation evidence.

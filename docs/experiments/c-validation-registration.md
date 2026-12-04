@@ -23,3 +23,7 @@
 | `environment.json` | `63bfe8787c045c961933cdd0a886fdc8554ffcdfcb1ae338e1545c669f5982a5` |
 | `development-pair.json` | `2b464e4e2266fd117678b21d81633babe89c079fad2c3c36b7d4a9ab2a19242e` |
 | `seed-exclusion.json` | `728ed1e7d85b73d1ee61ef7b153537a004e39226de21595f5e64cd44bfde64cc` |
+
+## 首批作业启动修正
+
+数组 920330 有 32 个分片在启动校验处退出，共占用 192 GPU 秒、1,536 CPU 秒，完成 0 局。集群报告的显卡名称带 `NVIDIA` 前缀。修正仅统一这个前缀的比较方式，仍逐项验证型号、显存、驱动、CUDA、Python 和原训练器提交。原登记及算力上限维持有效。修正收据 `runtime-amendment/manifest.json` 的 SHA-256 为 `512d0774e85a0e357d5626120a71eeaea9bb7604d8af79697a769dd9471cf89e`。[SpireNet 修正 f18ecf3](https://github.com/Roushelfy/spirenet/commit/f18ecf3)

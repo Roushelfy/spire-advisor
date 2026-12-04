@@ -133,7 +133,15 @@ The evidence is in `c2/selection.json`, `c2/learning-curves.json`, and `c2/phase
 
 All four C3 jobs started between 17:47:46 and 17:48:54 UTC and ran on one `rtx-mid` GPU each. Their actual configuration and first PPO update matched the registered seed, independent S49 initialization and recipe learning rate. The launch receipt is `c3/launch-audit.json` with SHA-256 `98b2663597f24cfe7200316453602b8633bf0098816b639a143a58481d21dea1`.
 
-All four runs reached the exact 1M milestone for four million decisions in aggregate. They applied 1,445,828 combat and 516,989 macro value exposures. The first resumed PPO update continued the saved pair version, sample counters and both expert clocks in all four runs. The runs are progressing toward 3M. The first-milestone receipt is `c3/first-milestones-audit.json` with SHA-256 `38e2ef71e7ccf470f81cd20ae5f68cd260d1929e895864ce6ac456a66a69b539`.
+All four runs reached the exact 1M milestone for four million decisions in aggregate. They applied 1,445,828 combat and 516,989 macro value exposures. The first resumed PPO update continued the saved pair version, sample counters and both expert clocks in all four runs. The first-milestone receipt is `c3/first-milestones-audit.json` with SHA-256 `38e2ef71e7ccf470f81cd20ae5f68cd260d1929e895864ce6ac456a66a69b539`.
+
+## C3 training complete and screening active
+
+All four C3 runs reached exactly three million decisions, bringing C1–C3 to the registered total of 38 million training decisions. The C3 audit reconciled both training lifetimes and all eight frozen checkpoints. Across 12 million C3 decisions it counted 4,307,410 combat and 1,552,219 macro applied value exposures. Both recipes stayed within their registered expert learning-rate caps.
+
+C3 training used 4.264 allocated GPU-hours and 34.113 allocated CPU-hours. The four tasks generated 760–792 decisions and applied 369–387 value exposures per allocated GPU-second. Mean CPU usage ranged from 2.39 to 2.43 cores from eight allocated. The training ledger is `c3/training-ledger-audit.json` with SHA-256 `273b05232666564f094d0a58545749413891c81c49b2d4eef411a13cf876cd9e`. The compute and mode receipt is `c3/training-compute-audit.json`.
+
+The audited 1M and 3M checkpoints entered screening array `920186`. Its eight one-GPU shards run 256 games each on the registered screening panel. The independent ranking follows the shortlist audit.
 
 ## Frozen A0 teacher continuation preflight
 

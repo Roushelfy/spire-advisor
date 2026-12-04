@@ -200,3 +200,9 @@ The phase generated 39,893,216 training decisions including C0 and W4. The reser
 ## Next phase: planned confirmation and continuation
 
 The [new execution plan](c-validation-and-continuation-plan.md) prospectively registers two tasks: validate the fixed C-LR25-both 52004/1M policy against A0, and compare ordinary continuation with C-UNFREEZE10 under a new 6M-decision allocation. The old G2 deferral, zero fresh confirmation games, and all completed results above remain unchanged. The new primary question does not require matching A1 before evaluating C against A0. This paragraph records a plan, not launched jobs or new results.
+
+## A1 continuation amendment: planned, not launched
+
+The [amended execution plan](c-validation-and-continuation-plan.md) preserves the two C arms and their 6M decisions, and adds **A1-CONT: three new continuation seeds x 1M decisions = 3M**, for **9M scored decisions** across nine runs. A1-fixed remains the immutable A1-LR25 42001/1M reference; each A1-CONT run restores its full single-model training checkpoint in a separate directory. These are stochastic continuations from one selected parent per route, not independent retrainings of each architecture.
+
+The three arms share new seed assignments, the additional-1M endpoint, evaluation panels, and a matched unscored 100k restart. A1 remains fully trainable throughout. Development evaluation now allows 6,912 screening games, 9,216 endpoint ranking games, and up to 2,560 games for both frozen references: **18,688 without cache, 16,128 with both valid reference caches, or 17,408 with one**. The existing optional C probe allowance remains 65,536 decisions; no extra A1 rollout probe is included. The default fixed-C/A0 confirmation protocol and its budget remain unchanged. This amendment records design, training, and validation plans only; it reports no new jobs or outcomes.

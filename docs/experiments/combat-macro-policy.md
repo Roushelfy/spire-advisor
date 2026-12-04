@@ -7,7 +7,7 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
-**Current phase:** [C validation and continuation plan](c-validation-and-continuation-plan.md) freezes the best independent C pair for confirmation against A0 and separately proposes ordinary continuation versus staged unfreezing. The [preceding C study](c-specialist-status.md) is complete; its results and the [broader C roadmap](c-specialist-improvement-plan.md) remain available.
+**Current phase:** [C validation and C/A1 continuation plan](c-validation-and-continuation-plan.md) freezes the best independent C pair for confirmation against A0 and separately allocates 6M decisions to C continuation/staged unfreezing plus 3M to A1-CONT. C stays the main line; A1-fixed remains immutable while separate copies continue training. The [preceding C study](c-specialist-status.md) is complete; its results and the [broader C roadmap](c-specialist-improvement-plan.md) remain available.
 
 ## 1. Research question and initial decisions
 
@@ -378,4 +378,4 @@ The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/com
 
 The [broad win-rate improvement plan](winrate-improvement-plan.md) following Section 11 completed its diagnostic, screening, replication, and sealed-evaluation stages. The [final confirmation](winrate-confirmation.md) did not establish an improvement over A0. Preserve its results and opened evaluation panels as historical/development evidence.
 
-The [C-focused plan](c-specialist-improvement-plan.md) subsequently completed its bounded optimizer screen, five-seed replication and teacher follow-up; see the [C results](c-specialist-status.md). The current execution plan is [Validate the current C policy and improve continuation training](c-validation-and-continuation-plan.md). It retains independent actors, freezes the best C for a new primary comparison against A0, and separately proposes 6M decisions for ordinary continuation versus staged unfreezing. These are proposed tasks; old gate decisions remain intact and new effectiveness claims require fresh evaluation.
+The [C-focused plan](c-specialist-improvement-plan.md) subsequently completed its bounded optimizer screen, five-seed replication and teacher follow-up; see the [C results](c-specialist-status.md). The current execution plan is [Validate the current C policy and compare C/A1 continuation](c-validation-and-continuation-plan.md). It retains independent C actors, freezes the best C for a new primary comparison against A0, and separately proposes 9M decisions: 6M for C-CONT versus C-UNFREEZE10 and 3M for A1-CONT from its own full single-model parent. These are proposed tasks; old gate decisions remain intact and new effectiveness claims require fresh evaluation.

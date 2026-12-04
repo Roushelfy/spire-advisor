@@ -8,7 +8,7 @@
 **Preceding result:** [sealed confirmation and retained A0](winrate-confirmation.md).
 **Implementation handoff:** [SpireNet research plan](https://github.com/Roushelfy/spirenet/blob/research/combat-macro-policy/docs/WINRATE_RESEARCH_PLAN.md).
 
-**Current execution plan:** [Validate the current C policy and improve continuation training](c-validation-and-continuation-plan.md). Its new V protocol evaluates the frozen best C against A0 as the primary comparison; it prospectively replaces this phase's A1-dependent G2/G3 gate for that new study, while preserving the completed G2 deferral and all results. Its U protocol separately allocates 6M decisions to ordinary continuation versus C-UNFREEZE10. The old 40M allocation is closed and does not fund these new tasks.
+**Current execution plan:** [Validate the current C policy and compare C/A1 continuation](c-validation-and-continuation-plan.md). Its V protocol evaluates the frozen best C against A0 as the primary comparison; it prospectively replaces this phase's A1-dependent G2/G3 gate for that new study, while preserving the completed G2 deferral and all results. Its amended U protocol preserves 6M decisions for C-CONT versus C-UNFREEZE10 and adds 3M for A1-CONT, for 9M total. A1-fixed stays immutable while a separate full-state copy trains. The C-only slot rule below belongs to the completed phase; the new A1 arm does not consume either C slot. The old 40M allocation is closed and does not fund these new tasks.
 
 ## 1. Objective and decisions that replace the previous plan
 

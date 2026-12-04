@@ -1,12 +1,14 @@
 # C-focused research: improve the independent combat/macro pair
 
-**Status:** proposed implementation, training, and validation plan; no experiments in this document have been launched by this documentation change.
+**Status:** registered plan for the completed C0-C3/W4 study; see the [results and closeout](c-specialist-status.md). The original protocol below remains as history and the broader C research roadmap.
 **Updated:** 2026-12-04 (America/New_York).
 **Branch:** `research/combat-macro-policy` in both forks.
 **Decision:** keep C as the main research route, following the user's direction after the completed broad win-rate study.
 **Reviewed training source:** `Roushelfy/spirenet@aa669da36b01fd9918cde0a29960aae321cbe5c6`.
 **Preceding result:** [sealed confirmation and retained A0](winrate-confirmation.md).
 **Implementation handoff:** [SpireNet research plan](https://github.com/Roushelfy/spirenet/blob/research/combat-macro-policy/docs/WINRATE_RESEARCH_PLAN.md).
+
+**Current execution plan:** [Validate the current C policy and improve continuation training](c-validation-and-continuation-plan.md). Its new V protocol evaluates the frozen best C against A0 as the primary comparison; it prospectively replaces this phase's A1-dependent G2/G3 gate for that new study, while preserving the completed G2 deferral and all results. Its U protocol separately allocates 6M decisions to ordinary continuation versus C-UNFREEZE10. The old 40M allocation is closed and does not fund these new tasks.
 
 ## 1. Objective and decisions that replace the previous plan
 

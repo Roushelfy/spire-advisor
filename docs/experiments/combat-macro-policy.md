@@ -7,7 +7,7 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
-**Current phase:** [C-focused improvement plan](c-specialist-improvement-plan.md) keeps two independent combat/macro actors as the research main line, with bounded optimization, retention, value, resource, and search experiments. The intervening [broad plan](winrate-improvement-plan.md) has completed; its [sealed result](winrate-confirmation.md) retained A0 as deployment incumbent.
+**Current phase:** [C validation and continuation plan](c-validation-and-continuation-plan.md) freezes the best independent C pair for confirmation against A0 and separately proposes ordinary continuation versus staged unfreezing. The [preceding C study](c-specialist-status.md) is complete; its results and the [broader C roadmap](c-specialist-improvement-plan.md) remain available.
 
 ## 1. Research question and initial decisions
 
@@ -378,4 +378,4 @@ The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/com
 
 The [broad win-rate improvement plan](winrate-improvement-plan.md) following Section 11 completed its diagnostic, screening, replication, and sealed-evaluation stages. The [final confirmation](winrate-confirmation.md) did not establish an improvement over A0. Preserve its results and opened evaluation panels as historical/development evidence.
 
-The current execution plan is [C-focused research: improve the independent combat/macro pair](c-specialist-improvement-plan.md). It reserves new training and advancement slots for C, keeps A0/A1 as frozen references, and distinguishes the best C research checkpoint from the deployed incumbent. Immediate work fixes mode-loss diagnostics and isolates expert optimization changes; later waves cover teacher retention, staged adaptation, public value estimation, persistent-resource auxiliaries, and C-compatible search/distillation. New budgets are proposed, and a new effectiveness claim requires a fresh sealed panel.
+The [C-focused plan](c-specialist-improvement-plan.md) subsequently completed its bounded optimizer screen, five-seed replication and teacher follow-up; see the [C results](c-specialist-status.md). The current execution plan is [Validate the current C policy and improve continuation training](c-validation-and-continuation-plan.md). It retains independent actors, freezes the best C for a new primary comparison against A0, and separately proposes 6M decisions for ordinary continuation versus staged unfreezing. These are proposed tasks; old gate decisions remain intact and new effectiveness claims require fresh evaluation.

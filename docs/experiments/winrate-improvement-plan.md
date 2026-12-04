@@ -7,7 +7,7 @@
 **Audited training implementation:** `Roushelfy/spirenet@18ca38da759221afed537abfbac62b533fead8e8`.
 **Implementation repository:** [Roushelfy/spirenet, research branch](https://github.com/Roushelfy/spirenet/tree/research/combat-macro-policy).
 
-**Current plan:** [C-focused research: improve the independent combat/macro pair](c-specialist-improvement-plan.md). Following the user's decision, all new innovation and advancement slots belong to C. That plan supersedes this document's cross-architecture selection rules and its rule to pause C after two unsuccessful corrections. The original protocol below is retained as history; its budgets and unresolved-work statements must not be read as the current launch instructions.
+**Current plan:** [Validate the current C policy and improve continuation training](c-validation-and-continuation-plan.md), following the completed [C-focused phase](c-specialist-status.md). The [C research roadmap](c-specialist-improvement-plan.md) superseded this document's cross-architecture selection and C-route stopping rules. The new plan preserves C as the main line, registers confirmation against A0, and separately bounds staged continuation. The original protocol below is historical; its budgets and unresolved-work statements are not current launch instructions.
 
 ## 1. Objective and decisions
 

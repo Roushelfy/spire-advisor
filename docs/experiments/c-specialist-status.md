@@ -196,3 +196,7 @@ The power pipeline used the previously opened C2 ranking outcomes for the highes
 The phase generated 39,893,216 training decisions including C0 and W4. The reserve retains 106,784 decisions. Evaluation closed 21,248 core development games, 192 preflight diagnostic games and the separately allocated 1,024 teacher screen games. A0 remains the deployment incumbent under the registered G2 disposition, which opened zero fresh confirmation games.
 
 `study-closeout-evidence.json` maps W0 through W5 to their audited receipts and source commits. Its SHA-256 is `65695320dc4e3bcc3db336f032934649cb0491f742cf63e75c68ba0359f182c7`. The next hypothesis in the ordered plan is `C-UNFREEZE10`, with a separate matched allocation needed for a scored wave. [Registered C specialist plan](https://github.com/Roushelfy/spire-advisor/blob/c94691e27893faef3cc8a004540dcd6696b3917d/docs/experiments/c-specialist-improvement-plan.md)
+
+## Next phase: planned confirmation and continuation
+
+The [new execution plan](c-validation-and-continuation-plan.md) prospectively registers two tasks: validate the fixed C-LR25-both 52004/1M policy against A0, and compare ordinary continuation with C-UNFREEZE10 under a new 6M-decision allocation. The old G2 deferral, zero fresh confirmation games, and all completed results above remain unchanged. The new primary question does not require matching A1 before evaluating C against A0. This paragraph records a plan, not launched jobs or new results.

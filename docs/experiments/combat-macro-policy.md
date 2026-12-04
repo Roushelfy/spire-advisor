@@ -1,11 +1,11 @@
 # Combat and macro policy specialists
 
-**Status:** proposed research route; design, training, and validation plan only.
+**Status:** the [formal Ironclad A10 comparison](#11-completed-ironclad-a10-comparison) finished on 2026-12-04.
 **Created:** 2026-12-03 (America/New_York).
 **Branch:** `research/combat-macro-policy`.
 **Fork base:** `Roushelfy/spire-advisor@8206a105dabb4c090b351b7977f1186e07302614`.
 
-This document specifies an experiment with separate combat and out-of-combat (macro) policies. It does not add a router, modify rewards, implement a learner, start training, or claim measured improvements. All implementation milestones and acceptance checks below are pending.
+Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
 ## 1. Research question and initial decisions
 
@@ -314,7 +314,7 @@ Cross-pair outcomes are diagnostics, not an additive decomposition: partners cha
 
 ## 9. Milestones and deliverables
 
-All items are currently pending. Completing this document completes only the planning task.
+These milestones describe the original plan. The completed formal comparison is recorded in Section 11.
 
 | Milestone | Deliverable | Exit gate |
 |---|---|---|
@@ -341,3 +341,33 @@ The links below pin the evidence used for the design. Proposed behavior elsewher
 - **S6 — Base reward and auxiliary targets:** [SpireNet py/spire/rewards.py](https://github.com/YuuLuo/spirenet/blob/192d5c650e8156481db515c67fc5fa182e6c7a13/py/spire/rewards.py).
 - **S7 — Macro/micro returns and segment handling:** [SpireNet py/spire/rollout.py](https://github.com/YuuLuo/spirenet/blob/192d5c650e8156481db515c67fc5fa182e6c7a13/py/spire/rollout.py).
 - **S8 — Training system and run configurations:** [SpireNet docs/TRAINING.md](https://github.com/YuuLuo/spirenet/blob/192d5c650e8156481db515c67fc5fa182e6c7a13/docs/TRAINING.md) and [py/configs/runs](https://github.com/YuuLuo/spirenet/tree/192d5c650e8156481db515c67fc5fa182e6c7a13/py/configs/runs).
+
+## 11. Completed Ironclad A10 comparison
+
+On 2026-12-04, C finished **1.23 percentage points below A1** on the primary paired comparison (95% CI **−2.29 to −0.19 pp**). Its three paired training-seed differences were −1.16, −1.01, and −1.52 pp for seeds 20261231, 20261307, and 20261313, respectively. B's interval included zero.
+
+| Arm | Mean sealed win rate | Paired difference vs. A1 (95% CI) |
+|---|---:|---|
+| A0, frozen v2.1 S49 EMA | 87.13% | Reference checkpoint |
+| A1, single-model continuation | 86.90% | — |
+| B, shared trunk and value head with separate action heads | 86.56% | −0.34 pp (−1.43, +0.75) |
+| C, independent combat and macro experts | 85.67% | −1.23 pp (−2.29, −0.19) |
+
+The run used the Slay the Spire 2 v0.114.0 local Host, SpireNet `192d5c6`, the original Ironclad S49 EMA, standard A10 with no card bans, and `reset_flags=15131`. B matched the original model on 72 real Host decisions before training. A1, B, and C each trained three seeds with exactly 1,000,000 environment decisions per seed and the same reward and GAE settings. Each run saved an intermediate and final checkpoint. All nine runs resumed from verified checkpoints after the rollout profiling pause and used per-run single-GPU CUDA Graph inference for the remainder.
+
+Checkpoint selection used wins on a separate 128-seed development panel, with ties going to the final checkpoint. The preregistered 2.5 pp target and paired discordance rule yielded a 3,356-seed sealed panel, shared by all ten evaluated checkpoints. The 95% intervals jointly resampled training seeds and paired game seeds. The final evaluation covered 33,560 complete games with no invalid outcomes. One shard exceeded its wall-clock budget. The retry evaluated its single missing game and retained the other 255 outcomes.
+
+The study recorded 4.924 training GPU-hours, 18.7825 sealed evaluation GPU-hours, and 27.979 GPU-hours including development, calibration, and profiling. An independent audit reproduced the confidence intervals and checked the accounting.
+
+### Source and artifact provenance
+
+The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/commit/18ca38da759221afed537abfbac62b533fead8e8) starts from upstream commit `192d5c650e8156481db515c67fc5fa182e6c7a13`. It matches the archived formal source patch plus the CUDA Graph overlay. The run artifacts are stored under `runs/formal-20261204/` in the project data directory. The original release checkpoint is under `checkpoints/`.
+
+| File relative to the run directory | SHA-256 |
+|---|---|
+| `REPORT.md` | `7948a3e2b56a23fd19a940417e364c5b7486255343634d09a94eff1b97fa7ecb` |
+| `results.json` | `bcc1c644e03c03d73d180cc977a4e50edd12d14ebec7a43ebbdfe1427075d338` |
+| `protocol.json` | `b054f10abfd5ba902248c85107225a8376ac28d173a9b19f7fe1c2ba73031af8` |
+| `selection.json` | `1dc5dd756dc9b9fdb4a16dda1576839038f93c7edd2d74394e102e4cb01f9284` |
+| `panels/final.json` | `74902509e98e7159ea444c0a0cb30c3fdb3f4fee443d54901fa2fd43f51eebf1` |
+| `resource-audit/final-pairing-audit.json` | `fbdc2464d17e7ffe0e00016f23c04015b9948f4a30dd480fe3a678f89dfb6d3b` |

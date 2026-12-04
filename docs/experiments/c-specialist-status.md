@@ -62,3 +62,21 @@ C-LR25-both advanced under the registered rule of highest mean wins. It uses the
 After the completed C1 audit, Slurm job `919829` registered C2 and submitted training array `919857` and reference ranking array `919858`. C-ref and C-LR25-both each use the three new training seeds 52001, 52002 and 52003. Each training run has exact one-million and three-million decision checkpoints. The three fixed references have 1,024 ranking episodes each on a panel disjoint from the screen. The initial C2 submissions request six training GPUs and twelve evaluation GPUs, within the user-wide ceiling of 32 `rtx-mid` GPUs. Candidate screening follows the training and ledger audits, and the independent ranking comparison follows checkpoint selection.
 
 The registered C2 protocol is `c2/protocol.json` with SHA-256 `8782365d2f2a1453f402d14f671c30a20d7626133a7333afd48b6ab8b2e1ebcd`.
+
+## C2 fixed ranking references
+
+All 12 fixed reference shards under `919858` completed. The audit matched the frozen checkpoints and all 3,072 scored results on the same ranking seed panel. All games resolved to a win or loss. The reference scoring used 1.661 allocated GPU-hours and 13.289 allocated CPU-hours.
+
+| Fixed policy | Wins / games | Win rate |
+| --- | ---: | ---: |
+| A0 | 887 / 1,024 | 86.62% |
+| A1-fixed | 921 / 1,024 | 89.94% |
+| C-legacy | 883 / 1,024 | 86.23% |
+
+On this panel the five-seed G2 rule requires at least 4,461 total wins across five seed-selected C policies, at least three with more than 887 wins, and a selected fixed checkpoint with at least 921 wins. Candidate rankings are still pending. The audited fixed ranking receipt is `c2/reference-ranking-audit.json` with SHA-256 `52d421bac6f41fc0d7c0c11ea73abac22d291da9745549865d6799b4ddc14586`.
+
+## Frozen A0 teacher continuation preflight
+
+The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.
+
+The preflight consumed zero new environment decisions. The eventual teacher comparison still depends on the C3 disposition, the chosen frozen C-base checkpoint, throughput probes and a registered allocation for 1,024 scored games. The two CPU receipts are `diagnostics/w4-legacy-resume-audit.json` and `diagnostics/w4-c1-winner-resume-audit.json`. [SpireNet teacher implementation and update contract](https://github.com/Roushelfy/spirenet/blob/b366d07f7e2f62af61a2b4bbcd7c53e1648dc166/docs/experiments/c-update-contract.md)

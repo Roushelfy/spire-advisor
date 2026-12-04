@@ -30,9 +30,30 @@ The released S49 EMA A0 won 882 of 1,024 ranking games (86.13%). Each recipe's m
 | A1-hard10 | 87.24% | 85.84% | +0.26 pp [−2.25, +2.77] | +1.11 pp [−1.37, +3.61] |
 | A1-ref | 86.98% | 86.23% | Reference | +0.85 pp [−1.46, +3.16] |
 
-The preregistered rule nominated A1-LR25 and its highest-ranked checkpoint, seed 42001 at 1 million decisions (910/1,024 wins). A1-hard10 supplied the strongest distinct trainable reference, seed 42003 at 500,000 decisions (905/1,024). A1-ref stops at this stage under the two-recipe P4 allocation. The reported intervals are diagnostics on development data. P4 adds training seeds 42004 and 42005 for each advancing recipe, with the same 2-million-decision budget and checkpoint opportunities. It is queued within its 15 GPU-hour ceiling.
+The preregistered rule nominated A1-LR25 and its highest-ranked checkpoint, seed 42001 at 1 million decisions (910/1,024 wins). A1-hard10 supplied the strongest distinct trainable reference, seed 42003 at 500,000 decisions (905/1,024). A1-ref stops at this stage under the two-recipe P4 allocation. The reported intervals are diagnostics on development data. P4 adds training seeds 42004 and 42005 for each advancing recipe, with the same 2-million-decision budget and checkpoint opportunities. The P4 allocation ceiling is 15 GPU-hours.
 
-P3 used 19.573 allocated GPU-hours. Screening used 3.796 hours and ranking used 10.599 hours, including retries. The recovery preserved every finalized outcome and reran only missing games. One ranking game required a documented third attempt with a longer evaluator wall limit. It reached the original 30,000-decision cap and was counted as a failure. Both possible binary outcomes had yielded the same recipe ordering and checkpoint identities in the sensitivity check. The sealed confirmation reserve remains unopened.
+P3 used 19.573 allocated GPU-hours. Screening used 3.796 hours and ranking used 10.599 hours, including retries. The recovery preserved every finalized outcome and reran only missing games. One ranking game required a documented third attempt with a longer evaluator wall limit. It reached the original 30,000-decision cap and was counted as a failure. Both possible binary outcomes had yielded the same recipe ordering and checkpoint identities in the sensitivity check.
+
+## Replication and confirmation registration
+
+P4 added training seeds 42004 and 42005 to A1-LR25 and A1-hard10. Each of the four runs reached 2 million environment decisions. The audit reconciled 5,780,483 learner inputs, 1,379 updates, 12 checkpoints and eight same-version resumes. The common screen scored 3,072 games, and the separate ranking scored 8,192 games. Recovery preserved completed outcomes and reran only the 71 missing screening games and 261 missing ranking games. P4 used 8.759 allocated GPU-hours, including 2.278 for training, 1.778 for screening and 4.703 for ranking.
+
+| Recipe | Mean over five seeds | Worst seed | Paired change versus A1-ref | Paired change versus A0 |
+|---|---:|---:|---:|---:|
+| A1-LR25 | 88.18% | 87.60% | +1.56 pp [−0.46, +3.68] | +2.05 pp [−0.06, +4.14] |
+| A1-hard10 | 86.84% | 85.74% | +0.26 pp [−2.28, +2.74] | +0.70 pp [−1.56, +3.03] |
+
+On the development ranking panel, the selected checkpoints averaged +1.35 pp for A1-LR25 versus A1-hard10 across matched training and game seeds (95% diagnostic interval [−0.27, +3.01] pp). A1-ref comparisons use the three P3 training seeds. The five-seed screening changes from 1 to 2 million decisions were +0.00 pp for A1-LR25 and +0.55 pp for A1-hard10, with both intervals spanning zero. The study kept the 2-million-decision budget given these trends and the three-seed coverage of the direct matched control.
+
+| Training seed | A1-LR25 wins and budget | A1-hard10 wins and budget |
+|---|---:|---:|
+| 42001 | 910/1,024 at 1,000,000 | 896/1,024 at 1,000,000 |
+| 42002 | 904/1,024 at 2,000,000 | 879/1,024 at 1,000,000 |
+| 42003 | 906/1,024 at 2,000,000 | 905/1,024 at 500,000 |
+| 42004 | 897/1,024 at 2,000,000 | 888/1,024 at 500,000 |
+| 42005 | 898/1,024 at 1,000,000 | 878/1,024 at 1,000,000 |
+
+The preregistered selection froze A1-LR25 seed 42001 at 1,000,000 decisions as challenger, A1-hard10 seed 42003 at 500,000 decisions as R-star, and the released S49 EMA as A0. The confirmation protocol fixed 13,312 fresh paired seeds and 39,936 games before submitting the arrays. The estimated joint power for a one-percentage-point gain was 89.37%. The registered allocation is 26.867 GPU-hours for the initial arrays and 12.917 GPU-hours reserved for missing-game retries. Adoption depends on the registered paired lower bounds on the fresh panel.
 
 ## Evidence
 
@@ -52,5 +73,12 @@ The P2 learning curves preserve all 20 checkpoint scores and show each seed agai
 | `p3/figures/learning-curves-evidence.json` | `aa57c89b75a0d78daaa3544f485c04b33b11e6f7e807d05b5dace6988119262f` |
 | `p3/resource-audit/ranking-duration-recovery/registered.json` | `e6ff783770e403861dd35ef19cd9f5d95a44c32fb4fd03d101a4e9e71277beb4` |
 | `p4/protocol.json` | `2b333c41ddc1d603ac4483f6b684559edfba0fac451dd8204434c4fa520f1491` |
+| `diagnostics/p4-2m-and-resume-audit.json` | `a963ff5713bc05c832c1c8ac6fdc8a1db7f1b44cd773b9b9cf571ea882879fb6` |
+| `p4/selection.json` | `fdfdb401dd1b37ccbb27c7e0e7325441969d66c186a37648771dae5633e52e31` |
+| `p4/REPORT.md` | `4b01178a69c73db25fea5a7a884f6c7e414310ee353a3ae18be77f2e988ed077` |
+| `p4/figures/learning-curves-evidence.json` | `77d5b37984f0685fcaad3b88debaacfce9b2762e47bffcb283e01992a8c2fcd5` |
+| `p4/replicated-ranking-diagnostics.json` | `8255dcc72928b35c0460932c4ac00bbf10817df16bb1de91c473f57dffb92727` |
+| `diagnostics/p5-preregistration-audit.json` | `443bab03b8bb6576a21f2661291ddf8b4c3245d5f2aacbe84f9caa284ce1f0bf` |
+| `p5/protocol.json` | `fd6e4ec4191225eaf94feb89299d1bf26c9f71ba6caa45d5264475e53de553eb` |
 
-The pinned [SpireNet source](https://github.com/Roushelfy/spirenet/commit/c3a0e9a93c84a07e723515015c72aa586005cf70) freezes both stages of checkpoint selection and verifies matching shards. The fresh 20,000-seed confirmation reserve is still unopened.
+The pinned SpireNet selection code verifies matching shards. The confirmation code binds the audited replication before releasing the fresh panel. [Selection source](https://github.com/Roushelfy/spirenet/commit/c3a0e9a93c84a07e723515015c72aa586005cf70) [Confirmation source](https://github.com/Roushelfy/spirenet/commit/aa669da)

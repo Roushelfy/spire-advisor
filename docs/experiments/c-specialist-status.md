@@ -75,6 +75,8 @@ All 12 fixed reference shards under `919858` completed. The audit matched the fr
 
 On this panel the five-seed G2 rule requires at least 4,461 total wins across five seed-selected C policies, at least three with more than 887 wins, and a selected fixed checkpoint with at least 921 wins. Candidate rankings are still pending. The audited fixed ranking receipt is `c2/reference-ranking-audit.json` with SHA-256 `52d421bac6f41fc0d7c0c11ea73abac22d291da9745549865d6799b4ddc14586`.
 
+All six C2 runs passed the exact one-million decision audit. Their first lifetimes applied 2,148,100 combat and 788,841 macro value exposures. The first optimizer update after each resume continued the checkpoint's pair version, sample count and both expert clocks. All six runs are training toward the registered three-million milestone. The audit is `c2/first-milestones-audit.json` with SHA-256 `7c03140f7b004f6813095647a82afa88d8cd56cd34ac3b08c9ee2a29a50d2170`.
+
 ## Frozen A0 teacher continuation preflight
 
 The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.

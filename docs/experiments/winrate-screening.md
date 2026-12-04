@@ -20,6 +20,8 @@ P3 advances A1-hard10, A1-ref and A1-LR25, filling the three available slots. C-
 
 The shared 256-game panel shortlists two checkpoints per run. The separate 1,024-game ranking panel scores those checkpoints and A0. The initial GPU wall ceiling is 23.5 hours within the 25-hour P3 allocation. The first job arrays are 918989, 918990 and 918991, with ranking selection scheduled as 919001.
 
+All nine P3 training runs finished at exactly 2 million environment decisions each. The audit reconciled 27 checkpoints, 18 same-version resumes, 13,014,349 learner inputs, and 3,105 learner updates. The learner inputs comprised 9,573,149 combat rows and 3,441,200 macro rows. The rollout ring recorded 4,654,441 stale row drops. The training arrays used 5.177 allocated GPU-hours. The 27 shared-panel evaluations began after the evaluator verified the checkpoint identities. Ranking and challenger selection await those evaluations.
+
 ## Evidence
 
 Paths are relative to `runs/phase2-winrate/ironclad-a10-20261204/` in the project data directory. The [initial diagnosis](winrate-diagnostics.md) documents the archived reproduction and opened-panel work.
@@ -32,5 +34,6 @@ The P2 learning curves preserve all 20 checkpoint scores and show each seed agai
 | `p2/resource-audit/training-summary.json` | `874f7971b1091d13a0e4167638eca12dbfd16848cacb4796f2625874c2488035` |
 | `p2/resource-audit/slurm-accounting-final.psv` | `37f4e7fcf340263d7181b7894d718373807a78ad87b47a248292534da4de59b3` |
 | `p3/protocol.json` | `cf1c659800dbf27b70ead63bfac1c3b517689ead758791d801ff87454b6c` |
+| `diagnostics/p3-2m-and-resume-audit.json` | `97969a640dc8a5dede7ec9ddb1624d291821cdc0874b40125e071e7c2fb3f517` |
 
 The pinned [SpireNet source](https://github.com/Roushelfy/spirenet/commit/c3a0e9a93c84a07e723515015c72aa586005cf70) freezes both stages of checkpoint selection and verifies matching shards. The fresh 20,000-seed confirmation reserve is still unopened.

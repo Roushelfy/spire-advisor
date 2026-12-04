@@ -7,7 +7,7 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
-**Current phase:** [C validation and C/A1 continuation plan](c-validation-and-continuation-plan.md) freezes the best independent C pair for confirmation against A0 and separately allocates 6M decisions to C continuation/staged unfreezing plus 3M to A1-CONT. C stays the main line; A1-fixed remains immutable while separate copies continue training. The [preceding C study](c-specialist-status.md) is complete; its results and the [broader C roadmap](c-specialist-improvement-plan.md) remain available.
+**Current phase:** The [fixed C versus A0 validation](c-validation-result.md) completed on 13,056 paired seeds and retained A0 as the deployment incumbent. The [registered C/A1 continuation](c-continuation-registration.md) allocates 6M new decisions to C and 3M to A1. The [preceding C study](c-specialist-status.md) and the [broader C roadmap](c-specialist-improvement-plan.md) document the earlier experiments.
 
 ## 1. Research question and initial decisions
 

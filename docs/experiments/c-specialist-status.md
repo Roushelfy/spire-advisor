@@ -85,6 +85,21 @@ The six training tasks used 6.348 allocated GPU-hours and 50.784 allocated CPU-h
 
 Slurm array `919985` covers the 12 registered checkpoints with 256 episodes each, totaling 3,072 candidate screen games. This uses the shared screening panel previously used in C1. The selected checkpoint for each run then advances to its 1,024-episode ranking comparison. All submissions adhere to the 32-GPU `rtx-mid` account ceiling.
 
+## C2 shortlist and independent ranking
+
+All 3,072 candidate screen games completed. The audit confirmed the one-checkpoint-per-run shortlist against raw results and verified that the ranking panel is disjoint from the screen.
+
+| Recipe | Training seed | Wins at 1M / 256 | Wins at 3M / 256 | Ranked milestone |
+| --- | ---: | ---: | ---: | ---: |
+| C-ref | 52001 | 189 | 213 | 3M |
+| C-ref | 52002 | 218 | 215 | 1M |
+| C-ref | 52003 | 214 | 215 | 3M |
+| C-LR25-both | 52001 | 224 | 210 | 1M |
+| C-LR25-both | 52002 | 224 | 225 | 3M |
+| C-LR25-both | 52003 | 217 | 216 | 1M |
+
+The shortlisted policies won 666/768 games for C-LR25-both and 646/768 for C-ref on the selection panel. Array `920015` evaluates each shortlisted policy on 1,024 ranking seeds. It has 24 shards and a scheduled total of 6,144 games. The shortlist audit is `c2/screening-shortlist-audit.json` with SHA-256 `c167f3b5df0d3ea3230f47ac23c52fd0d910533305387428643726a62a79fb58`.
+
 ## Frozen A0 teacher continuation preflight
 
 The W4 matched control uses policy coefficients `0.00` and `0.05` with the same frozen A0 teacher, an EMA actor, and the parent recipe's confidence thinning. A CPU audit restored both arms from C-legacy and separately from the C1 C-LR25-both checkpoint. Each restore matched 440 online, 440 EMA and 1,320 Adam state tensors and preserved both expert clocks, learner counters, CPU RNG state and PPO shuffle RNG state. Against a strict restore of the original recipe, both arms kept the same optimizer-group learning rates and effective `micro_tokens=24576`.

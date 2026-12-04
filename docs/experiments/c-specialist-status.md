@@ -1,4 +1,4 @@
-# C specialist preflight, first screen and replication
+# C specialist improvement phase report
 
 The C route passed C0 on 2026-12-04. The first four-recipe screen uses two training seeds and exactly 1,000,000 environment decisions per run. The C1 protocol was frozen before submission. A0 remains the deployment incumbent. C-legacy remains the research incumbent until a new C policy wins the same-panel development comparison. [C specialist plan](c-specialist-improvement-plan.md)
 
@@ -176,6 +176,23 @@ The selected C-base from C3 passed the separate restore audit in `diagnostics/w4
 
 The entire W4 allocation allows 1,565,536 new decisions, 2.667 GPU-hours and 21.333 CPU-hours. It separately registers 1,024 scored games on the opened screen panel. This preserves the completed 21,248-game core evaluation ledger. The W4 protocol SHA-256 is `8ebd68bd0faa7a358b029bc103280b4cac294ff896026cdf20a91b3d7257c266`.
 
+## W4 teacher comparison results
+
+Both probes completed 32,768 decisions and all four scored training runs completed 375,000 new decisions each. The audits verified continued Adam and EMA counters from the same C-base. The positive teacher coefficient produced 255,533 applied combat teacher exposures and 93,032 applied macro teacher exposures across its two scored runs. Both matched control runs recorded zero applied teacher exposures. Slurm arrays `920239`, `920242` and `920252` closed all W4 probes, training and screening. Actual W4 usage was 1.299 allocated GPU-hours and 10.391 allocated CPU-hours.
+
+| Recipe | Wins at seed 53001 / 256 | Wins at seed 53002 / 256 | Mean win rate |
+| --- | ---: | ---: | ---: |
+| C-T0 | 223 | 224 | 87.30% |
+| C-T05 | 226 | 218 | 86.72% |
+
+The teacher arm's paired differences were +1.17 and −2.34 percentage points, with a mean of −0.59 and a descriptive 95% interval of [−5.47, +4.30]. The screen leaves the teacher effect uncertain. C-LR25-both seed `52004` remains the research incumbent on the independent ranking panel. The W4 training and score receipts are `w4/training-evidence.json` and `w4/result.json`. The W4 result SHA-256 is `0eb552c3665976f6e340a037eeffbf88bbe0542df9a985d50f39fe93e0bba4fe`.
+
 ## Confirmation power preflight
 
 The power pipeline used the previously opened C2 ranking outcomes for the highest-ranked C2 candidate and the two frozen references. Under the registered one-percentage-point planning alternative, the C2 diagnostic evaluated 14,080 games per policy in 20,000 simulations. Its joint power lower Wilson bound was 91.16%. Across these simulated panels, the numerical validation bounded the average conditional probability of a decision disagreement between the planning proxy and the final 100,000-draw bootstrap at 0.115 percentage points. The C3 disposition controls confirmation eligibility and its actual sample size. The diagnostic used zero fresh games. The receipts are `diagnostics/w5-c2-power-pipeline-check.json` and `diagnostics/w5-finite-bootstrap-preflight.json`.
+
+## Bounded phase closeout
+
+The phase generated 39,893,216 training decisions including C0 and W4. The reserve retains 106,784 decisions. Evaluation closed 21,248 core development games, 192 preflight diagnostic games and the separately allocated 1,024 teacher screen games. A0 remains the deployment incumbent under the registered G2 disposition, which opened zero fresh confirmation games.
+
+`study-closeout-evidence.json` maps W0 through W5 to their audited receipts and source commits. Its SHA-256 is `65695320dc4e3bcc3db336f032934649cb0491f742cf63e75c68ba0359f182c7`. The next hypothesis in the ordered plan is `C-UNFREEZE10`, with a separate matched allocation needed for a scored wave. [Registered C specialist plan](https://github.com/Roushelfy/spire-advisor/blob/c94691e27893faef3cc8a004540dcd6696b3917d/docs/experiments/c-specialist-improvement-plan.md)

@@ -1,0 +1,39 @@
+# C specialist preflight and first screen
+
+The C route passed C0 on 2026-12-04. The first four-recipe screen uses two training seeds and exactly 1,000,000 environment decisions per run. The C1 protocol was frozen before submission. A0 remains the deployment incumbent. C-legacy remains the research incumbent until a new C policy wins the same-panel development comparison. [C specialist plan](c-specialist-improvement-plan.md)
+
+## Fixed references and update verification
+
+| Reference | Frozen identity |
+| --- | --- |
+| A0 | S49 Ironclad EMA, version 41954, SHA-256 `7834cb9f99c75aaee9eb7b919f4fcf1b2ed443b529907e9d014df23ee33fc686` |
+| A1-fixed | A1-LR25, training seed 42001, at one million decisions, SHA-256 `bec4928456936f76dd154125a7797ad92f3017cb0d8140d699f7aee38470c8d0` |
+| C-legacy | Original C, training seed 20261307, final checkpoint, SHA-256 `3aca0478ed7cc3d7dbf48ebc1a3aaa1f81b0e46028d79ac23e28e5a6e8c9c452`. The original development tiebreak selected it with 115/128 wins. |
+
+The recovered C-ref used a constant LR of `3e-5`, soft KL threshold `0.004`, hard stop `0.03`, gradient norm cap `1.0`, one PPO epoch, and EMA decay `0.9985`. The three innovations separately change the soft KL brake, clip allocation, or base LR for both experts. [SpireNet update contract at the registered trainer commit](https://github.com/Roushelfy/spirenet/blob/0a14630b14fd21437eed343a93892128ade38b58/docs/experiments/c-update-contract.md)
+
+Fixed RTX replay compared the complete online, Adam and EMA checkpoint tensors with diagnostics on and off. All 2,210 tensors matched. The default update control also matched the prior checkpoint. Each new control reproduced the same 2,210 checkpoint tensors after resume. A targeted CPU suite passed 79 tests and skipped three CUDA-only tests. Four unrelated fast-path KL fixture failures were reproduced on the preceding implementation. The successful C runs use the eager learner and the BF16 CUDA Graph actor.
+
+The online ledger at the registered trainer commit closed for every generated decision. It distinguished the common pair version from each expert's EMA clock. Both experts took 11 optimizer/EMA steps in this preflight.
+
+| C-ref preflight | Combat | Macro | Total |
+| --- | ---: | ---: | ---: |
+| Generated environment decisions | 47,459 | 18,077 | 65,536 |
+| Actor drops at budget shutdown | 9,286 | 4,077 | 13,363 |
+| Ring staleness drops | 6,421 | 2,650 | 9,071 |
+| Confidence-filtered after ring take | 11,036 | 3,879 | 14,915 |
+| Applied value exposures | 20,716 | 7,471 | 28,187 |
+
+## Throughput, caps and submissions
+
+Five unscored training probes produced 327,680 decisions. The slowest observed rate was 468.1 decisions per allocated GPU second. The frozen references each completed 64 diagnostic games on the opened panel. The slowest reference spent 187.2 allocated seconds on 64 games. C0 spent 0.384 GPU-hours and 2.991 CPU-hours, including failed startup attempts. The formal ceilings use the slowest observed rate and 25% contingency.
+
+| Phase | Per-run train wall limit | Per-shard eval wall limit | GPU-hour ceiling | CPU-hour ceiling |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 45 min | 16 min | 8.93 | 71.47 |
+| C2 | 134 min | 16 min | 26.20 | 209.60 |
+| C3 | 134 min | 16 min | 15.33 | 122.67 |
+
+C1 training array `919763` covers C-ref, C-KL-LR, C-CLIP and C-LR25-both at seeds 51001 and 51002. Reference screening array `919764` evaluates A0, A1-fixed and C-legacy on the same 256-seed panel. The trainer uses one `rtx-mid` GPU and eight allocated CPUs per task. Submission checks the user's 32 GPU ceiling. C1 advancement requires every exact 1M milestone and complete eligible screening rows.
+
+The durable evidence is under `runs/c-specialist/ironclad-a10-20261204/` in the project data directory. The main records are `references.json`, `diagnostics/c0-ledger-audit.json`, `diagnostics/c0-throughput.json`, `source/environment.json`, and `c1/protocol.json`. The C1 protocol SHA-256 at submission was `de1323c26851a9ac2fff8d7fc48fd2894e0588e7de459b0a2d0b97320d5c8af3`.

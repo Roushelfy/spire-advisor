@@ -7,6 +7,8 @@
 
 Sections 1–10 record the original design for separate combat and out-of-combat (macro) policies. Section 11 records the completed SpireNet training and sealed evaluation.
 
+**Next phase:** [Win-rate improvement plan](winrate-improvement-plan.md) defines the diagnostic work, bounded training and evaluation stages, promotion criteria, and exploration directions after the negative C result. The objective is the strongest validated complete-run policy; independent experts are one candidate route.
+
 ## 1. Research question and initial decisions
 
 **Hypothesis:** independent combat and macro policies may reduce interference between decision types and improve specialization. The experiment will measure whether that improves complete-run performance under explicitly reported interaction and compute budgets.
@@ -371,3 +373,9 @@ The [SpireNet training implementation](https://github.com/Roushelfy/spirenet/com
 | `selection.json` | `1dc5dd756dc9b9fdb4a16dda1576839038f93c7edd2d74394e102e4cb01f9284` |
 | `panels/final.json` | `74902509e98e7159ea444c0a0cb30c3fdb3f4fee443d54901fa2fd43f51eebf1` |
 | `resource-audit/final-pairing-audit.json` | `fbdc2464d17e7ffe0e00016f23c04015b9948f4a30dd480fe3a678f89dfb6d3b` |
+
+## 12. Next-stage plan
+
+The [detailed win-rate improvement plan](winrate-improvement-plan.md) is the current execution plan for work following Section 11. It preserves this completed comparison and treats the opened panel as diagnostic material. The next effectiveness claim requires fresh held-out evaluation.
+
+Immediate priorities are to reproduce the archived results, complete real-checkpoint C parity and resume evidence, reconcile effective per-expert training samples and updates, and evaluate mixed A1/C pairs. Subsequent bounded experiments cover conservative continuation, expert update controls, sharing and value alternatives, better training-state coverage, persistent-resource representation, and public-information search followed by distillation. All new budgets and targets in that plan are proposed, not completed runs.

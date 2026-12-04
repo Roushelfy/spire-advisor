@@ -1,4 +1,4 @@
-# C specialist preflight and first screen
+# C specialist preflight, first screen and replication
 
 The C route passed C0 on 2026-12-04. The first four-recipe screen uses two training seeds and exactly 1,000,000 environment decisions per run. The C1 protocol was frozen before submission. A0 remains the deployment incumbent. C-legacy remains the research incumbent until a new C policy wins the same-panel development comparison. [C specialist plan](c-specialist-improvement-plan.md)
 
@@ -44,6 +44,21 @@ All eight runs stopped at exactly one million environment decisions. The trainin
 
 Training used 2.884 allocated GPU-hours across the eight successful tasks. Individual runs generated 743–780 decisions and applied 365–383 value exposures per allocated GPU second. Across the runs, median inference batches held 24.24–25.36 decisions and median GPU utilization ranged from 68% to 74%. Slurm recorded 2.39–2.47 CPU cores used on average out of eight allocated per task. C-KL-LR used different effective learning rates for the two experts in 116 of 179 and 80 of 180 minibatches, respectively. Each C-CLIP run kept its active experts within the registered clipping budget.
 
-The independently audited reference screen scored 219/256 wins for A0 and 221/256 for both A1-fixed and C-legacy. Candidate screening `919776` covers the eight fixed one-million checkpoints on the same panel. After successful selection, CPU-only job `919829` verifies the complete C1 receipts and then registers the selected C innovation and the matched C-ref control for C2.
-
 The new evidence is in `c1/training-ledger-audit.json`, `c1/diagnostics/training-throughput-final.json`, `c1/diagnostics/update-control-audit.json`, and `c1/reference-screen-audit.json`.
+
+## C1 selection and C2 replication
+
+The C1 audit verified 2,816 scored episodes, including 2,048 candidate episodes and 768 reference episodes. C1 used 4.690 allocated GPU-hours and 37.528 allocated CPU-hours across training, scoring, audits and the initial failed launches. Each candidate checkpoint was scored on the same 256 episode seeds.
+
+| Recipe | Wins at training seed 51001 | Wins at training seed 51002 | Mean win rate |
+| --- | ---: | ---: | ---: |
+| C-LR25-both | 216 | 216 | 84.38% |
+| C-CLIP | 214 | 217 | 84.18% |
+| C-KL-LR | 219 | 211 | 83.98% |
+| C-ref | 216 | 208 | 82.81% |
+
+C-LR25-both advanced under the registered rule of highest mean wins. It uses the same base learning rate of `7.5e-6` for both experts. Its screen estimate was 1.56 percentage points above C-ref, with a descriptive paired 95% interval of [−3.52, +6.25] points. The fixed A0 reference won 219/256 games, and both A1-fixed and C-legacy won 221/256. Our deployment incumbent remains A0 and our research incumbent remains C-legacy. The C1 records are `c1/selection.json`, `c1/c1-evidence.json`, and `c1/diagnostics/screen-paired.json`.
+
+After the completed C1 audit, Slurm job `919829` registered C2 and submitted training array `919857` and reference ranking array `919858`. C-ref and C-LR25-both each use the three new training seeds 52001, 52002 and 52003. Each training run has exact one-million and three-million decision checkpoints. The three fixed references have 1,024 ranking episodes each on a panel disjoint from the screen. The initial C2 submissions request six training GPUs and twelve evaluation GPUs, within the user-wide ceiling of 32 `rtx-mid` GPUs. Candidate screening follows the training and ledger audits, and the independent ranking comparison follows checkpoint selection.
+
+The registered C2 protocol is `c2/protocol.json` with SHA-256 `8782365d2f2a1453f402d14f671c30a20d7626133a7333afd48b6ab8b2e1ebcd`.

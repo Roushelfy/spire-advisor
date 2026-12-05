@@ -1,6 +1,6 @@
 # C 连续改进执行记录
 
-研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。当前研究父模型为首轮选出的 C-SUFFIX100-55003 250k 检查点，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
+研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。当前研究父模型为第三轮选出的 C-SUFFIX100-55202 250k 检查点，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
 
 ## 周期登记
 
@@ -196,3 +196,31 @@ C-UNFREEZE50-55102 的 500k 排名分片结算 255 局，剩余局在幽灵骑�
 | C-anchor | 214 | — | — | 固定 |
 
 三个 C-COMBAT-ONLY 分支在同一筛查面板上均选中 1M。四轴曲线 `rounds/03/screen-curves.*` 记录各分支的胜率和不同数目的实际应用 value 行及曝光，导出清单 SHA-256 为 `326a416d8c721e1549913dc1148025866393d024d3b42e0d7fbe863e302bf096`。九份筛查所选检查点及两份参照随后进入独立排名，共 11,264 局。选择收据 SHA-256 为 `08f55a1f98ec896472aea86752a8e9551176b272bd9e32f2781564ec0fbe19c7`，排名网格 SHA-256 为 `797c55cfed16e8e0a1e5ffbf02d33b0ae76fdc77cf71562c4ecf320075890f4f`，首批作业为 `921301`。
+
+## 第三轮排名与共同提名登记
+
+11,264 局排名全部结算，其中 9,879 胜、1,384 负和一次回合上限。预登记的 28 分钟恢复作业实际使用 42 GPU 秒，保留已完成的 255 局，剩余种子在重跑中结算为负。排名占用 26,472 GPU 秒，第三轮累计 56,023 GPU 秒和 448,184 CPU 秒，共 18,688 局开发评分及 900 万条新训练决策。
+
+| 配方与种子 | 筛查所选检查点 | 排名胜局 | 相对研究父模型胜局差 | 相对同期对照胜局差 |
+|---|---:|---:|---:|---:|
+| C-SUFFIX100 55201 | 500k | 902 | +2 | 0 |
+| C-SUFFIX100 55202 | 250k | 906 | +6 | 0 |
+| C-SUFFIX100 55203 | 1M | 888 | −12 | 0 |
+| C-COMBAT-ONLY 55201 | 1M | 900 | 0 | −2 |
+| C-COMBAT-ONLY 55202 | 1M | 896 | −4 | −10 |
+| C-COMBAT-ONLY 55203 | 1M | 886 | −14 | −2 |
+| C-MACRO-ONLY 55201 | 1M | 897 | −3 | −5 |
+| C-MACRO-ONLY 55202 | 500k | 903 | +3 | −3 |
+| C-MACRO-ONLY 55203 | 250k | 906 | +6 | +18 |
+| 当轮父模型 C-SUFFIX100-55003 250k | 固定 | 900 | — | — |
+| C-anchor | 固定 | 895 | — | — |
+
+| 配方 | 平均胜率 | 最低种子胜率 | 相对父模型 | 相对 C-anchor | 相对同期对照 |
+|---|---:|---:|---:|---:|---:|
+| C-SUFFIX100 | 87.76% | 86.72% | −0.13 [−2.05, +1.60] | +0.36 [−1.82, +2.51] | 对照 |
+| C-COMBAT-ONLY | 87.30% | 86.52% | −0.59 [−2.38, +1.20] | −0.10 [−2.25, +2.05] | −0.46 [−2.08, +1.17] |
+| C-MACRO-ONLY | 88.09% | 87.60% | +0.20 [−1.24, +1.60] | +0.68 [−1.50, +2.86] | +0.33 [−1.46, +2.31] |
+
+效应和区间以百分点计，区间为描述性配对 95% 区间。第三轮没有配方达到推进门槛。C-SUFFIX100-55202 250k 和 C-MACRO-ONLY-55203 250k 同为 906 胜，按较小训练种子选出前者。它在该面板超过两份参照，成为第三轮唯一提名与当前研究父模型。完整检查点 SHA-256 为 `eb522ab82a5e7cd33448b958ae87914097833f3c9558e92787e519825b0f8be9`，训练血缘为 200 万条决策，版本为 349。排名决策 SHA-256 为 `f5000e995ba898d94b0756e4b29e1a57ae39f8c1bb2072cb52b22dbd864b96db`。
+
+冻结共同提名名单为 C-anchor、A0、D1 提名和三个研究轮各自的提名，共 6,144 局。作业为 `921394`，网格 SHA-256 为 `a21f51a6ba7124c6e0edb7df1070f99c19077d1d553ee4b2583d87a95492fabc`。最终储备仍保持封存，等待共同提名结果。

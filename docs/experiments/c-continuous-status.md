@@ -21,3 +21,11 @@
 | `diagnostics/historical-pairs.json` | `d2f847a3826bfc24236ae1549b9b0923b526883c61f68c4aefa3de29b67f6df6` |
 | `midpoint/frozen-policies.json` | `9ada04c78548643cf0c7301785c4ad0ed00c306b0a7e44310642e94e67c3dad7` |
 | `source/d0-launch.SHA256SUMS` | `052832b2fcb2f1ae8d0c592d9809bdd53d9e01bd34aacf9dad0daf36bbe6d8fb` |
+
+## D0 完成与 D1 登记
+
+128 局均完成，占用 586 GPU 秒和 4,688 CPU 秒。179 项轨迹对照的首处分歧发生在观察、编码输入和合法动作一致的状态，分歧均与批次形状变化及 logits 变化同时出现。两边各自的首选与次选分差至多 0.0625，其中 178 次持平。12 项对照的最终胜负也改变，全部先出现同一输入的动作分歧。一个 A1 同版本对照在第 658 步先出现 Host 观察差异，两个重复保留该步动作和最终获胜，现有轨迹无法确定变化字段。历史复评只有终局记录，无法逐项定位当时的首次分歧。
+
+本周期固定使用 U 的评估器 `d2ddad8`、RTX PRO 6000 Blackwell、动态批次 BF16 greedy eager、EMA、64 Host 和 RESET 15131。相同输入的低精度近似平局会随批次变化。D0 结论收据 SHA-256 为 `ecf94b0526db0f797dc87dd56c27d2f0054ae062beb68cdfca171f246517c05a`。
+
+D1 冻结六份 U 的 500k 检查点和一份按本契约复评的 C-anchor，共 7,168 局。旧 U 源码守卫范围和评分时限与本周期登记不同，因此复评参照。每分片按旧 C 评分任务实测最慢 635 秒加 25% 及关闭进程时间，固定为 14 分钟。含最多四个缺失分片恢复分配的上限为 7.467 GPU 小时和 59.733 CPU 小时。D1 网格 SHA-256 为 `0a0f72d0200ff886f0ed312d96d2c4f633c146946bceffffc0c32482e37aeefc`。

@@ -1,6 +1,6 @@
 # C 连续改进执行记录
 
-研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。当前研究父模型为 C-anchor，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
+研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。首轮研究父模型为 D1 选出的 C-CONT-54002 500k 检查点，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
 
 ## 周期登记
 
@@ -29,3 +29,25 @@
 本周期固定使用 U 的评估器 `d2ddad8`、RTX PRO 6000 Blackwell、动态批次 BF16 greedy eager、EMA、64 Host 和 RESET 15131。相同输入的低精度近似平局会随批次变化。D0 结论收据 SHA-256 为 `ecf94b0526db0f797dc87dd56c27d2f0054ae062beb68cdfca171f246517c05a`。
 
 D1 冻结六份 U 的 500k 检查点和一份按本契约复评的 C-anchor，共 7,168 局。旧 U 源码守卫范围和评分时限与本周期登记不同，因此复评参照。每分片按旧 C 评分任务实测最慢 635 秒加 25% 及关闭进程时间，固定为 14 分钟。含最多四个缺失分片恢复分配的上限为 7.467 GPU 小时和 59.733 CPU 小时。D1 网格 SHA-256 为 `0a0f72d0200ff886f0ed312d96d2c4f633c146946bceffffc0c32482e37aeefc`。
+
+## D1 完成与首轮训练登记
+
+28 个分片全部完成，7,168 局均为胜或负。D1 用了 16,905 GPU 秒、135,240 CPU 秒和零条新训练决策。三个筛查时间点来自旧 U 的同一 256 局面板，最右列为这次 1,024 局固定评估器排名。
+
+| 策略与种子 | U 250k | U 500k | U 1M | D1 胜局 |
+|---|---:|---:|---:|---:|
+| C-CONT 54001 | 227 | 222 | 229 | 894 |
+| C-CONT 54002 | 221 | 223 | 218 | 915 |
+| C-CONT 54003 | 225 | 223 | 220 | 908 |
+| C-UNFREEZE10 54001 | 216 | 226 | 218 | 890 |
+| C-UNFREEZE10 54002 | 216 | 225 | 219 | 905 |
+| C-UNFREEZE10 54003 | 221 | 230 | 219 | 888 |
+| C-anchor | — | — | — | 912 |
+
+C-CONT 三种子平均 88.44%，最低 87.30%。C-UNFREEZE10 平均 87.34%，最低 86.72%。相对 C-anchor，C-CONT 为 −0.62 个百分点，描述性配对 95% 区间 [−2.64, +1.37]。C-UNFREEZE10 为 −1.73 个百分点，区间 [−3.61, +0.20]。C-UNFREEZE10 相对 C-CONT 为 −1.11 个百分点，区间 [−2.80, +0.59]。
+
+C-CONT-54002 比本次 C-anchor 多赢三局，作为 D1 的唯一提名者及首轮研究父模型。完整检查点哈希为 `0046c1ba0ea5cf4e37bd1b55db68d0153d3bae72855a642f47a7700494fc8600`，训练血缘为 150 万条决策，继承绝对学习率 7.5e-6。D1 的逐种子效应和收据位于 `midpoint/decision.json`，SHA-256 为 `d4e5b58a3e54d725e970bf155183b6310e5711f279829483eed8a00827d4c2ef`。
+
+固定真实回放耗用 52 GPU 秒。新版对照与旧版在 2,210 项张量检查上一致。冻结前缀的四个边界均通过在线、EMA、Adam 及缓冲检查。LR50 分支恢复已有续训权重和 150 万决策血缘，2,202 项状态张量一致，重启保留绝对学习率 3.75e-6。证据 `replay/result/result.json` 的 SHA-256 为 `c957d3008810cd348a0d67d257c5f94bddeec17f29161ab38778c800aeacc000`。
+
+首轮 Slurm 作业为 `920803`，三条预定配方各用 55001、55002、55003。每个分支执行 100k、250k、500k 和 1M 的精确停点。训练和评估完整上限合计为 25.13 GPU 小时，另为共同比较和可能的确认预留 38.27 GPU 小时。首轮登记 SHA-256 为 `0e6a1f0ef7ea10a19a78ddade6553fd839be2b6a06d3f33ec68b5109b23ced93`。训练、四停点审计和 256 局筛查完成后才会冻结独立排名名单。[SpireNet 769d835](https://github.com/Roushelfy/spirenet/commit/769d835)

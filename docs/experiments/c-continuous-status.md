@@ -1,6 +1,6 @@
 # C 连续改进执行记录
 
-研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。首轮研究父模型为 D1 选出的 C-CONT-54002 500k 检查点，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
+研究范围固定在 [Advisor d20ac77](https://github.com/Roushelfy/spire-advisor/blob/d20ac777c806dfe8bb51a5cfe007c115fbbe78cf/docs/experiments/c-continuous-improvement-plan.md)。当前研究父模型为首轮选出的 C-SUFFIX100-55003 250k 检查点，部署基线为 A0。数据根目录为 `/mnt/data/zhaofeng/projects/workspace/spire-advisor-combat-macro-policy/runs/c-continuous/ironclad-a10-20261204/`。
 
 ## 周期登记
 
@@ -85,3 +85,31 @@ C-CONT-54002 比本次 C-anchor 多赢三局，作为 D1 的唯一提名者及�
 曲线逐条显示各 continuation 种子在同一筛查面板上的三个检查点。四个横轴分别使用新决策、实际应用的唯一 value 行、value 应用曝光及分配 GPU 小时。本轮每个筛查点的唯一 value 行数与 value 应用曝光数相等，保留两套计数便于与后续轮次对应。可编辑 SVG、PDF 和原始 CSV 在 `rounds/01/screen-curves.*`，导出清单 SHA-256 为 `c5ae12618a7524f130c6ae4c452cf646917f0252beb82d1ac3de630a8d29bc9b`。
 
 排名名单在打开独立 1,024 局面板前冻结，选择收据 SHA-256 为 `ffc69ec73141fbfbecb15c69fa2074334ac533a4020d83908f241855e7dea020`。排名评分 9 份阶段筛查选出的检查点及两份固定参照，共 11,264 局。排名网格 SHA-256 为 `5e65de31d5d6b9c1552d13f8588d6a0c6bd7f4bc0172ea9d434b137a58057a6c`。首批 Slurm 作业为 `920950`，一次登记 32 个分片，余下 12 个分片在账号出现空位时提交。
+
+## 首轮排名与第二轮登记
+
+11,264 局排名全部完成，其中 9,785 胜和 1,479 负，排名占用 25,664 GPU 秒。首轮共用 58,139 GPU 秒和 465,112 CPU 秒，累计 18,688 局开发评分及 900 万条新训练决策。
+
+| 配方与种子 | 筛查所选检查点 | 排名胜局 | 相对研究父模型胜局差 | 相对同期对照胜局差 |
+|---|---:|---:|---:|---:|
+| C-UNFREEZE10 55001 | 250k | 890 | +7 | 0 |
+| C-UNFREEZE10 55002 | 500k | 891 | +8 | 0 |
+| C-UNFREEZE10 55003 | 1M | 886 | +3 | 0 |
+| C-SUFFIX100 55001 | 1M | 901 | +18 | +11 |
+| C-SUFFIX100 55002 | 250k | 889 | +6 | −2 |
+| C-SUFFIX100 55003 | 250k | 903 | +20 | +17 |
+| C-UNFREEZE10-LR50 55001 | 500k | 885 | +2 | −5 |
+| C-UNFREEZE10-LR50 55002 | 1M | 886 | +3 | −5 |
+| C-UNFREEZE10-LR50 55003 | 250k | 885 | +2 | −1 |
+| 当轮父模型 C-CONT-54002 500k | 固定 | 883 | — | — |
+| C-anchor | 固定 | 886 | — | — |
+
+| 配方 | 平均胜率 | 最低种子胜率 | 相对父模型 | 相对 C-anchor | 相对同期对照 |
+|---|---:|---:|---:|---:|---:|
+| C-UNFREEZE10 | 86.82% | 86.52% | +0.59 [−1.20, +2.38] | +0.29 [−1.69, +2.28] | 对照 |
+| C-SUFFIX100 | 87.66% | 86.82% | +1.43 [−0.13, +3.06] | +1.14 [−0.94, +3.19] | +0.85 [−0.94, +2.64] |
+| C-UNFREEZE10-LR50 | 86.46% | 86.43% | +0.23 [−1.37, +1.86] | −0.07 [−2.02, +1.89] | −0.36 [−1.95, +1.24] |
+
+效应和区间以百分点计，采用配对重抽 continuation 种子与对局种子的描述性 95% 区间。全程冻结达到预定推进信号，减半学习率低于预定门槛。每条配方的统计来自完整 1M 训练后等机会筛查选出的检查点。排名决策 `rounds/01/decision.json` 的 SHA-256 为 `bfd512171b00cd10a9c9b096186123a9bfe76c254cecab40e8ed61f69a79c416`。
+
+C-SUFFIX100-55003 250k 同时超过两份参考模型，成为首轮唯一提名与第二轮研究父模型。检查点 SHA-256 为 `8544e54b36d2604228aaf4be1106ed01c7c6a89c99dc30a6cf15136487c0ce4e`，训练血缘为 175 万条决策。第二轮冻结 C-SUFFIX100 对照与 C-UNFREEZE50 两条配方，两组均用 7.5e-6 和 55101–55103 三个共同种子。差异是两个专家的前缀在本轮 500k 解冻或保持冻结。第二轮固定 600 万条新训练决策、13,312 局开发评估、66,720 GPU 秒和 533,760 CPU 秒上限，继续预留 137,760 GPU 秒用于共同提名和可能的最终确认。训练作业为 `921020`，登记 SHA-256 为 `ccfe031d71587548d51b5f8b4bf2809bb0207476f6855c3045e5817d7eb35437`。

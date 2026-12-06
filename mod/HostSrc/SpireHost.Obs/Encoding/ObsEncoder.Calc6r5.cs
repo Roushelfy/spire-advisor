@@ -277,7 +277,7 @@ public sealed partial class ObsEncoder
         }
 
         // Per-foe ImpaledPower scan
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         for (int f = 0; f < nFoe && f < foeImpaledMy.Length; f++)
         {
@@ -640,7 +640,7 @@ public sealed partial class ObsEncoder
         Span<int> bestKillFoe = stackalloc int[nC]; // >=0 if playing ci kills a canDie foe for Compost / EpicRetrieval
         Span<int> epicBestFoe = stackalloc int[nC];
         Span<int> epicBestDislodge = stackalloc int[nC];
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         for (int ci = 0; ci < nC; ci++)
         {
@@ -1138,7 +1138,7 @@ public sealed partial class ObsEncoder
         Span<int> epicBestFoe = stackalloc int[nC];
         Span<int> epicBestDislodge = stackalloc int[nC];
 
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
 
         for (int ci = 0; ci < nC; ci++)
@@ -1956,7 +1956,7 @@ public sealed partial class ObsEncoder
         {
             return;
         }
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         IReadOnlyList<CardModel> hand = pcs.Hand.Cards;
 
@@ -2444,7 +2444,7 @@ public sealed partial class ObsEncoder
         int nH = Math.Min(hand.Count, Calc6r5MaxHand);
         if (nH == 0) return;
 
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int baseBudget = Math.Min(Math.Max(0, _calc5Energy), Calc6r5MaxEnergyDp - 1);
         int potBudget = Math.Min(Math.Max(0, _calc5Energy + extraEnergy), Calc6r5MaxEnergyDp - 1);

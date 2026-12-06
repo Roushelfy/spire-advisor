@@ -19,6 +19,7 @@ using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using SpireAdvisor.Game;
 using SpireHost.Driver;
 using SpireHost.Driver.Combat;
 
@@ -46,7 +47,8 @@ public static class CombatDecision
             return NotReady.NoCombat;
         }
         info.State = state;
-        List<Creature> allies = state._allies;
+        // Co-op self view: the same ally rows as the encoder (RunContext.Allies), i.e. without the teammates.
+        List<Creature> allies = LocalSeat.Allies(state, player);
         List<Creature> enemies = state._enemies;
         info.Creatures.Clear();
         info.Hittable.Clear();

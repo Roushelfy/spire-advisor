@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using Godot;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes;
@@ -163,7 +164,8 @@ public sealed class AutoPlay
         RunState? observedRun = RunManager.Instance.DebugOnlyGetState();
         if (observedRun != null && observedRun.Players.Count > 0)
         {
-            string? entry = observedRun.Players[0].Character?.Id.Entry;
+            Player self = LocalSeat.Me(observedRun) ?? observedRun.Players[0];
+            string? entry = self.Character?.Id.Entry;
             if (!string.IsNullOrWhiteSpace(entry))
             {
                 _lastRunCharacter = entry.ToUpperInvariant();
@@ -173,7 +175,7 @@ public sealed class AutoPlay
             {
                 _lastRunGameMode = observedRun.GameMode;
             }
-            _lastRunRotatingDread = observedRun.Players[0].ExtraFields?.IsPlayingRotatingCharacter ?? false;
+            _lastRunRotatingDread = self.ExtraFields?.IsPlayingRotatingCharacter ?? false;
         }
 
         if (!Enabled)
@@ -181,6 +183,13 @@ public sealed class AutoPlay
             ResetPending();
             _hasMousePos = false;
             _lastClearedHoverControl = null;
+            return;
+        }
+        if (LocalSeat.IsMultiplayer(observedRun))
+        {
+            // Co-op self view: advice only. Auto-Play acts on shared screens (votes, end turn) and restarts solo runs.
+            TripCircuitBreaker("多人对局不支持自动模式，已关闭（F9 单步辅助仍可用）",
+                "Auto-Play is off in co-op runs (F9 single-step assist still works)");
             return;
         }
         if (paused)

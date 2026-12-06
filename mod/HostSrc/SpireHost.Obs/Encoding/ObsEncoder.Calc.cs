@@ -830,7 +830,7 @@ public sealed partial class ObsEncoder
         }
         int reattachAliveCount = 0;
         int nPw = _w.Count(T.Powers);
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         for (int i = 0; i < nPw; i++)
         {
             int owner = _w.Get(T.Powers, i, PowerC.OwnerRow);
@@ -955,7 +955,7 @@ public sealed partial class ObsEncoder
     {
         int[] g = _w.Global;
         int p = _w.Get(T.Seats, s, SeatC.CreatureRow);
-        Player player = _run.Players[s];
+        Player player = _ctx.Seats[s];
         PlayerCombatState? pcs = player.PlayerCombatState;
         if (pcs == null)
         {
@@ -2545,7 +2545,7 @@ public sealed partial class ObsEncoder
         CalcCheck(endLoss, 0, "TURN.END_LOSS");
 
         // ---- 1.2 incoming (per-hit after player turn-end effects; Poison/Orb kills BEFORE enemy acts; Thorns/Reflect/Explosive in CalcSimLoss) ----
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         Span<bool> diesBeforeEnemyActsNow = stackalloc bool[SchemaX1.FoeMaxRows];
         Span<bool> diesToOrbAtEnd = stackalloc bool[SchemaX1.FoeMaxRows];
         Span<bool> diesToDoomAtEnemyEnd = stackalloc bool[SchemaX1.FoeMaxRows];
@@ -6241,7 +6241,7 @@ public sealed partial class ObsEncoder
                 _taintedHitBuf[h] = _hitDmg[h];
             }
             _taintedExtraDmgBuf[0] = 0;
-            int allyCount = _cs!._allies.Count;
+            int allyCount = _ctx.AllyCount(_cs!);
             for (int t = 1; t <= maxTaintedPlays; t++)
             {
                 int extraT = 0;
@@ -6346,7 +6346,7 @@ public sealed partial class ObsEncoder
                 _enrageHitBuf[h] = _hitDmg[h];
             }
             _enrageExtraDmgBuf[0] = 0;
-            int allyCountE = _cs!._allies.Count;
+            int allyCountE = _ctx.AllyCount(_cs!);
             for (int sk = 1; sk <= maxSkillPlays; sk++)
             {
                 int rowOff = sk * stride;
@@ -6450,7 +6450,7 @@ public sealed partial class ObsEncoder
                         else extraT += vsSrc[j];
                     }
                 }
-                int allyCntC = _cs!._allies.Count;
+                int allyCntC = _ctx.AllyCount(_cs!);
                 int extraSumC = 0;
                 for (int h = 0; h < nHits; h++)
                 {

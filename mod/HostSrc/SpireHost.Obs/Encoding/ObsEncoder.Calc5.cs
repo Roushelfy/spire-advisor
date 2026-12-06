@@ -1058,7 +1058,7 @@ public sealed partial class ObsEncoder
     private void EncodeFoeCalc5()
     {
         int seat = _d != null && _d.ActingSeat >= 0 && _d.ActingSeat < _nSeats ? _d.ActingSeat : 0;
-        Player player = _run.Players[seat];
+        Player player = _ctx.Seats[seat];
         Creature pCre = player.Creature;
 
         int hp = _calc5HasCombat ? _calc5Hp : Math.Max(1, pCre.CurrentHp);
@@ -1070,7 +1070,7 @@ public sealed partial class ObsEncoder
         int beatingRemCap = _calc5HasCombat ? _calc5BeatingRemCap : int.MaxValue;
         bool skipEnemyTurn = _calc5HasCombat && _calc5SkipEnemyTurn;
 
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int nCr = _w.Count(T.Creatures);
 
@@ -1249,7 +1249,7 @@ public sealed partial class ObsEncoder
     private void EncodeCardXCalc()
     {
         int nCards = _w.Count(T.Cards);
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int nCr = _w.Count(T.Creatures);
 
@@ -1271,7 +1271,7 @@ public sealed partial class ObsEncoder
             {
                 continue;
             }
-            Player player = _run.Players[seat];
+            Player player = _ctx.Seats[seat];
             PlayerCombatState? pcs = player.PlayerCombatState;
             if (pcs == null)
             {
@@ -1716,7 +1716,7 @@ public sealed partial class ObsEncoder
         {
             return;
         }
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int nCr = _w.Count(T.Creatures);
 
@@ -1819,7 +1819,7 @@ public sealed partial class ObsEncoder
             {
                 continue;
             }
-            Player player = _run.Players[seat];
+            Player player = _ctx.Seats[seat];
             PlayerCombatState? pcs = player.PlayerCombatState;
             IReadOnlyList<PotionModel?> pSlots = player.PotionSlots;
             if (pcs == null || slot < 0 || slot >= pSlots.Count)

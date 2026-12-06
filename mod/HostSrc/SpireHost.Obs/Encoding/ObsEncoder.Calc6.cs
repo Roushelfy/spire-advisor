@@ -902,7 +902,7 @@ public sealed partial class ObsEncoder
         }
         Span<OrbSimSlot> q = stackalloc OrbSimSlot[10];
         int qLen = InitOrbSimQueue(player, pcs, q, out int qCap, out int focus, out int infusedBonus, out int thunderAmt, out bool goldCables, out int csAmt, out int _);
-        int allyCount = _cs._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int nCr = _w.Count(T.Creatures);
         int nHittable = 0;
@@ -984,7 +984,7 @@ public sealed partial class ObsEncoder
         bool taintedActive, ReadOnlySpan<int> vitalSparkSources, int artifact)
     {
         int stride = Math.Max(1, nHits);
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         if (enrageActive && maxSk > 0)
         {
             int needBuf = (maxSk + 1) * stride;
@@ -1255,7 +1255,7 @@ public sealed partial class ObsEncoder
             baseCsGlassHits, out int nBaseCsGlass, baseCsLightHits, out int nBaseCsLight, baseCsDarkHits, out int nBaseCsDark);
         int baseTotFrostEot = baseEotFrost + baseCsFrost;
         bool zeroBaseSlots = player.Character.BaseOrbSlotCount == 0;
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
 
         // Precompute non-orb block cards for fast greedy remaining-energy block pairing.
@@ -2592,7 +2592,7 @@ public sealed partial class ObsEncoder
                 enrageActive, foeEnrage, taintedActive, vitalSparkSources, artifact);
         }
         int stride = Math.Max(1, nHits);
-        int allyCount = _cs!._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int witherHitDmg = intangible ? Math.Min(nextWitherDmg, 1) : nextWitherDmg;
         Span<int> witherHitsBuf = stackalloc int[16];
@@ -3119,7 +3119,7 @@ public sealed partial class ObsEncoder
         {
             return;
         }
-        int allyCount = _cs._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
 
         // CrabRagePower: O(nFoe) scan — killing foe f triggers CrabRage on any OTHER living enemy j != f!
@@ -3544,11 +3544,11 @@ public sealed partial class ObsEncoder
     private void EncodeCalc6StaticFallback()
     {
         if (_cs == null) return;
-        int allyCount = _cs._allies.Count;
+        int allyCount = _ctx.AllyCount(_cs!);
         List<Creature> enemies = _cs._enemies;
         int nCr = _w.Count(T.Creatures);
         int seat = _d != null && _d.ActingSeat >= 0 && _d.ActingSeat < _nSeats ? _d.ActingSeat : 0;
-        Player player = _run.Players[seat];
+        Player player = _ctx.Seats[seat];
         PlayerCombatState? pcs = player.PlayerCombatState;
         SurroundedPower? surr = FindPowerFast<SurroundedPower>(player.Creature);
         bool facingRight = surr != null && surr.Facing == SurroundedPower.Direction.Right;

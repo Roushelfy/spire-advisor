@@ -192,9 +192,12 @@ public sealed class Scanner
             return r;
         }
         EnsureRunContext();
-        if (run.Players.Count != 1)
+        // Co-op runs use the self view (LocalSeat): only the local player's decisions are advised, encoded as a solo run.
+        Player? me = LocalSeat.Me(run);
+        if (me == null)
         {
-            r.State = ScanState.Multiplayer;
+            r.State = ScanState.Busy;
+            r.Note = "local player not found";
             return r;
         }
         if (rm.HasRunEnded || NOverlayStack.Instance?.Peek() is NGameOverScreen)
@@ -210,7 +213,6 @@ public sealed class Scanner
             r.Note = "reviving";
             return r;
         }
-        Player me = run.Players[0];
         r.State = ScanState.Busy;
         if (rm.IsChangingRooms || (NMapScreen.Instance?.IsTraveling ?? false))
         {

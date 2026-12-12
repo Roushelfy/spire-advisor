@@ -803,6 +803,72 @@ class TestUXGuardV6(unittest.TestCase):
         self.assertEqual(dec_combo.chosen, 1)
         self.assertEqual(dec_combo.extra_banned, frozenset({0, 2}))
 
+    def test_multiplayer_only_cards_never_recommended(self) -> None:
+        catalog = Catalog.load(_REPO_DIR / "vocab" / "catalog.json", self.vocab)
+        guard = UXGuard(self.vocab, S, catalog=catalog)
+        self.assertEqual(len(guard.multiplayer_only_card_ids), 43)
+        cards_v = self.vocab["card"].index
+        mp_id = cards_v["COORDINATE"] if "COORDINATE" in cards_v else next(iter(sorted(guard.multiplayer_only_card_ids)))
+        solo_id = cards_v["STRIKE_IRONCLAD"]
+        self.assertIn(mp_id, guard.multiplayer_only_card_ids)
+        self.assertNotIn(solo_id, guard.multiplayer_only_card_ids)
+        T_CARDS, T_OPTS = int(S.Table.CARDS), int(S.Table.OPTIONS)
+        hand = int(S.CardZone.HAND) if hasattr(S, "CardZone") else 1
+
+        # Combat: model prefers the MultiplayerOnly card -> banned, falls back to the next best action.
+        combat = _make_mock_frame(
+            kind=int(S.Kind.COMBAT),
+            actions=[(int(S.Verb.PLAY_CARD), 0, T_CARDS), (int(S.Verb.PLAY_CARD), 1, T_CARDS), (int(S.Verb.END_TURN), -1)],
+            cards=[(hand, mp_id), (hand, solo_id)],
+        )
+        dec = guard.evaluate("mp", combat, np.array([5.0, 2.0, 1.0]), orig_action=0)
+        self.assertEqual(dec.event, "multiplayer_only_card")
+        self.assertEqual(dec.chosen, 1)
+        self.assertEqual(dec.extra_banned, frozenset({0}))
+        self.assertEqual(guard.stats.multiplayer_only_cards_blocked, 1)
+        # Even when not the argmax it stays masked (shown as banned, 0%).
+        dec2 = guard.evaluate("mp", combat, np.array([1.0, 4.0, 0.0]), orig_action=1)
+        self.assertIsNone(dec2.event)
+        self.assertEqual(dec2.extra_banned, frozenset({0}))
+
+        # Card reward: picking it is banned, Skip stays.
+        reward = _make_mock_frame(
+            kind=int(S.Kind.CARD_REWARD),
+            actions=[(int(S.Verb.PICK_OFFER_CARD), 0, T_CARDS), (int(S.Verb.SKIP), -1)],
+            cards=[(0, mp_id)],
+        )
+        dec3 = guard.evaluate("mp", reward, np.array([3.0, 1.0]), orig_action=0)
+        self.assertEqual(dec3.chosen, 1)
+        self.assertEqual(dec3.extra_banned, frozenset({0}))
+
+        # Shop: buying the card entry is banned, other entries are not.
+        shop = _make_mock_frame(
+            kind=int(S.Kind.SHOP),
+            actions=[(int(S.Verb.CHOOSE_OPTION), 0, T_OPTS), (int(S.Verb.CHOOSE_OPTION), 1, T_OPTS), (int(S.Verb.PROCEED), -1)],
+            cards=[(0, mp_id), (0, solo_id)],
+            options=[
+                (int(S.OptionKind.SHOP_ENTRY), 0, 0, 0, T_CARDS, 0),
+                (int(S.OptionKind.SHOP_ENTRY), 1, 0, 0, T_CARDS, 1),
+            ],
+        )
+        dec4 = guard.evaluate("mp", shop, np.array([3.0, 2.0, 1.0]), orig_action=0)
+        self.assertEqual(dec4.chosen, 1)
+        self.assertEqual(dec4.extra_banned, frozenset({0}))
+
+        # Never masks every legal action.
+        only = _make_mock_frame(
+            kind=int(S.Kind.CARD_REWARD),
+            actions=[(int(S.Verb.PICK_OFFER_CARD), 0, T_CARDS)],
+            cards=[(0, mp_id)],
+        )
+        dec5 = guard.evaluate("mp", only, np.array([1.0]), orig_action=0)
+        self.assertEqual(dec5.chosen, 0)
+        self.assertEqual(dec5.extra_banned, frozenset())
+
+        # Rule can be switched off.
+        off = UXGuard(self.vocab, S, UXGuardConfig(ban_multiplayer_only_cards=False), catalog=catalog)
+        self.assertEqual(off.evaluate("mp", combat, np.array([5.0, 2.0, 1.0]), orig_action=0).chosen, 0)
+
     def test_poison_lethal_debt_hunt_hidden_hp_and_dead_reviving_enemy(self) -> None:
         guard = UXGuard(self.vocab, S)
         card_idx = self.vocab["card"].index

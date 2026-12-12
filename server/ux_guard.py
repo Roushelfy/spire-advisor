@@ -1027,6 +1027,9 @@ class UXGuardConfig:
     fix_trial_double_down: bool = True
     fix_dollys_mirror_curse: bool = True
     fix_fiddle_gambling_chip: bool = True
+    # Co-op self view: the released weights never saw MultiplayerOnly cards (they only exist in co-op runs),
+    # so never recommend playing, picking or buying them.
+    ban_multiplayer_only_cards: bool = True
 
 
 @dataclass
@@ -1042,6 +1045,7 @@ class UXGuardStats:
     trial_double_down_blocked: int = 0
     dollys_mirror_curse_blocked: int = 0
     fiddle_gambling_chip_blocked: int = 0
+    multiplayer_only_cards_blocked: int = 0
     # Granular breakdown of potion_discards_blocked (sum == potion_discards_blocked)
     potion_reward: int = 0
     potion_map: int = 0
@@ -1062,6 +1066,7 @@ class UXGuardStats:
             + self.trial_double_down_blocked
             + self.dollys_mirror_curse_blocked
             + self.fiddle_gambling_chip_blocked
+            + self.multiplayer_only_cards_blocked
         )
 
     def record_relic_order_fix(self, relic_label: str) -> None:
@@ -1102,6 +1107,7 @@ class UXGuardStats:
             "trial_double_down_blocked": self.trial_double_down_blocked,
             "dollys_mirror_curse_blocked": self.dollys_mirror_curse_blocked,
             "fiddle_gambling_chip_blocked": self.fiddle_gambling_chip_blocked,
+            "multiplayer_only_cards_blocked": self.multiplayer_only_cards_blocked,
             "potion_breakdown": {
                 "reward": self.potion_reward,
                 "map": self.potion_map,
@@ -1298,6 +1304,7 @@ class UXGuard:
         self.discard_benefit_relics = _ids("relic", DISCARD_BENEFIT_RELICS)
         self.discard_benefit_cards = _ids("card", DISCARD_BENEFIT_CARDS)
         self.curse_card_ids: set[int] = _ids("card", CURSE_CARD_FALLBACK)
+        self.multiplayer_only_card_ids: set[int] = set()
         if catalog is not None:
             raw_cats = (
                 catalog.raw.get("categories")
@@ -1310,11 +1317,16 @@ class UXGuard:
                     if not lvls:
                         continue
                     info0 = lvls[0] if isinstance(lvls, list) else lvls
-                    if isinstance(info0, dict) and str(info0.get("type", "")).lower() == "curse":
-                        try:
-                            self.curse_card_ids.add(int(cid_key))
-                        except (TypeError, ValueError):
-                            pass
+                    if not isinstance(info0, dict):
+                        continue
+                    try:
+                        cid_int = int(cid_key)
+                    except (TypeError, ValueError):
+                        continue
+                    if str(info0.get("type", "")).lower() == "curse":
+                        self.curse_card_ids.add(cid_int)
+                    if str(info0.get("multiplayer_constraint", "")) == "MultiplayerOnly":
+                        self.multiplayer_only_card_ids.add(cid_int)
 
     def reset_env(self, env_id: Any) -> None:
         self._ep.pop(env_id, None)
@@ -1963,6 +1975,36 @@ class UXGuard:
                 non_curse_found = True
         return curse_acts if (curse_acts and non_curse_found) else set()
 
+    def _multiplayer_only_card_bans(self, frame: Any, acts: np.ndarray) -> set[int]:
+        """Co-op self view: ban playing (PLAY_CARD), taking (PICK_OFFER_CARD) and buying (shop CHOOSE_OPTION)
+        MultiplayerOnly cards. Solo runs never offer them, so solo advice is unchanged."""
+        S = self.S
+        if not self.multiplayer_only_card_ids:
+            return set()
+        cards = frame.tables[int(S.Table.CARDS)]
+        if cards is None or len(cards) == 0:
+            return set()
+        opts = frame.tables[int(S.Table.OPTIONS)]
+        t_cards, t_opts = int(S.Table.CARDS), int(S.Table.OPTIONS)
+        card_verbs = (int(S.Verb.PLAY_CARD), int(S.Verb.PICK_OFFER_CARD))
+        opt_verb = int(S.Verb.CHOOSE_OPTION)
+        shop_kind = int(S.OptionKind.SHOP_ENTRY)
+        out: set[int] = set()
+        for ai in range(len(acts)):
+            verb = int(acts[ai, int(S.ActionCol.VERB)])
+            src_t = int(acts[ai, int(S.ActionCol.SRC_TABLE)])
+            src_r = int(acts[ai, int(S.ActionCol.SRC_ROW)])
+            crow = -1
+            if verb in card_verbs and src_t == t_cards:
+                crow = src_r
+            elif verb == opt_verb and src_t == t_opts and opts is not None and 0 <= src_r < len(opts):
+                if (int(opts[src_r, int(S.OptionCol.KIND)]) == shop_kind
+                        and int(opts[src_r, int(S.OptionCol.REF_TABLE)]) == t_cards):
+                    crow = int(opts[src_r, int(S.OptionCol.REF_ROW)])
+            if 0 <= crow < len(cards) and int(cards[crow, int(S.CardCol.CARD_ID)]) in self.multiplayer_only_card_ids:
+                out.add(ai)
+        return out
+
     def _fiddle_gambling_chip_bans(self, frame: Any, acts: np.ndarray) -> set[int]:
         """Issue #11: Under Fiddle (cannot draw mid-turn), Gambling Chip discards cards and draws 0.
         Ban discarding when Confirm(0 cards) is legal and no discard-trigger relic/card (Tingsha/ToughBandages/Sly/Reflex/Tactician) is present."""
@@ -2248,10 +2290,18 @@ class UXGuard:
         if self.cfg.fix_fiddle_gambling_chip and kind == int(S.Kind.CARD_SELECT):
             fiddle_chip_ban = self._fiddle_gambling_chip_bans(frame, acts)
 
+        # --- Rule 6: Never recommend MultiplayerOnly cards (co-op self view; untrained for the solo weights) ---
+        mp_only_ban: set[int] = set()
+        if self.cfg.ban_multiplayer_only_cards and kind in (
+            int(S.Kind.COMBAT), int(S.Kind.CARD_REWARD), int(S.Kind.SHOP)
+        ):
+            mp_only_ban = self._multiplayer_only_card_bans(frame, acts)
+
         # Combine ban groups safely: never mask all legal actions (always keep >= 1 legal option).
         already_illegal = {ai for ai in range(n_act) if not np.isfinite(scores[ai])}
         effective_ban: set[int] = set()
-        for group in (unsafe_event_ban, relic_order_ban, reopen_ban, potion_ban, mirror_curse_ban, fiddle_chip_ban):
+        for group in (unsafe_event_ban, mp_only_ban, relic_order_ban, reopen_ban, potion_ban, mirror_curse_ban,
+                      fiddle_chip_ban):
             if not group:
                 continue
             cand = effective_ban | group
@@ -2262,6 +2312,9 @@ class UXGuard:
             if chosen in unsafe_event_ban:
                 event = "trial_double_down"
                 reason = "double_down"
+            elif chosen in mp_only_ban:
+                event = "multiplayer_only_card"
+                reason = "multiplayer_only"
             elif chosen in relic_order_ban:
                 event = "reward_relic_order"
                 reason = relic_order_labels.get(chosen)
@@ -2281,11 +2334,18 @@ class UXGuard:
             for ai in effective_ban:
                 scores[ai] = -np.inf
             chosen = int(np.argmax(scores))
-        elif unsafe_event_ban and unsafe_event_ban <= effective_ban:
-            # Keep Trial.DoubleDown masked out of displayed probabilities even when policy picked another option.
-            applied_ban = set(unsafe_event_ban)
-            for ai in applied_ban:
-                scores[ai] = -np.inf
+        else:
+            # Keep Trial.DoubleDown and MultiplayerOnly cards masked out of displayed probabilities even when the
+            # policy picked another option.
+            persistent = set()
+            if unsafe_event_ban and unsafe_event_ban <= effective_ban:
+                persistent |= unsafe_event_ban
+            if mp_only_ban and mp_only_ban <= effective_ban:
+                persistent |= mp_only_ban
+            if persistent:
+                applied_ban = persistent
+                for ai in applied_ban:
+                    scores[ai] = -np.inf
 
         # --- Rule 1: Instant EndTurn on guaranteed safe Poison lethal ---
         # Also evaluate after Rule 3 banned DISCARD_POTION in COMBAT so a poison-lethal turn isn't
@@ -2310,6 +2370,8 @@ class UXGuard:
                 self.stats.record_potion_block(reason or "combat")
             elif event == "dollys_mirror_curse":
                 self.stats.dollys_mirror_curse_blocked += 1
+            elif event == "multiplayer_only_card":
+                self.stats.multiplayer_only_cards_blocked += 1
             elif event == "fiddle_gambling_chip":
                 self.stats.fiddle_gambling_chip_blocked += 1
             elif event == "poison_lethal":
